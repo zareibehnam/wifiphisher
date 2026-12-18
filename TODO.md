@@ -166,142 +166,142 @@ observations, so they remain unchecked. There is no live network source.
 
 **Acceptance** — Compare alerts against synthetic benign roaming and suspicious cases. Duplicate names alone cannot confirm intent.
 
-- [ ] P05.01 Implement suspicious access point detection
-- [ ] P05.02 Implement duplicate SSID analysis
-- [ ] P05.03 Implement authorized access point inventory
-- [ ] P05.04 Implement Rogue AP detection
-- [ ] P05.05 Implement Evil Twin detection
-- [ ] P05.06 Implement deauthentication event detection
-- [ ] P05.07 Implement security configuration analysis
-- [ ] P05.08 Implement security downgrade indicators
-- [ ] P05.09 Implement security alerts
+- [x] P05.01 Implement suspicious access point detection
+- [x] P05.02 Implement duplicate SSID analysis
+- [x] P05.03 Implement authorized access point inventory
+- [x] P05.04 Implement Rogue AP detection
+- [x] P05.05 Implement Evil Twin detection
+- [x] P05.06 Implement deauthentication event detection
+- [x] P05.07 Implement security configuration analysis
+- [x] P05.08 Implement security downgrade indicators
+- [x] P05.09 Implement security alerts
 
 **Acceptance** — Verify threshold boundaries, history, suppressions, explainable scores and remediation text.
 
-- [ ] P05.10 Implement configurable alert thresholds
-- [ ] P05.11 Implement event history
-- [ ] P05.12 Implement false-positive handling
-- [ ] P05.13 Implement defensive risk scoring
-- [ ] P05.14 Implement remediation recommendations
+- [x] P05.10 Implement configurable alert thresholds
+- [x] P05.11 Implement event history
+- [x] P05.12 Implement false-positive handling
+- [x] P05.13 Implement defensive risk scoring
+- [x] P05.14 Implement remediation recommendations
 
 **Acceptance** — Use offline sanitized fixtures. Reject malformed or oversized input and exclude payloads from UI, logs and exports.
 
-- [ ] P05.15 Implement offline PCAP viewer
-- [ ] P05.16 Implement sanitized packet metadata analysis
-- [ ] P05.17 Add synthetic network fixtures
-- [ ] P05.18 Add detection tests
+- [x] P05.15 Implement offline PCAP viewer
+- [x] P05.16 Implement sanitized packet metadata analysis
+- [x] P05.17 Add synthetic network fixtures
+- [x] P05.18 Add detection tests
 
 ## Phase 6 — Simulation Engine
 
 **Acceptance** — Run every event against a fictional topology with sockets, subprocesses and device access denied.
 
-- [ ] P06.01 Implement virtual access point models
-- [ ] P06.02 Implement virtual client models
-- [ ] P06.03 Implement virtual network topology
-- [ ] P06.04 Implement Evil Twin awareness simulation
-- [ ] P06.05 Implement virtual network disconnection events
-- [ ] P06.06 Implement virtual network reconnection events
-- [ ] P06.07 Implement Captive Portal training simulation
-- [ ] P06.08 Implement synthetic DHCP events
-- [ ] P06.09 Implement synthetic DNS events
+- [x] P06.01 Implement virtual access point models
+- [x] P06.02 Implement virtual client models
+- [x] P06.03 Implement virtual network topology
+- [x] P06.04 Implement Evil Twin awareness simulation
+- [x] P06.05 Implement virtual network disconnection events
+- [x] P06.06 Implement virtual network reconnection events
+- [x] P06.07 Implement Captive Portal training simulation
+- [x] P06.08 Implement synthetic DHCP events
+- [x] P06.09 Implement synthetic DNS events
 
 **Acceptance** — Verify valid transitions and invalid actions. Reset and replay must reproduce the ordered timeline.
 
-- [ ] P06.10 Implement scenario lifecycle management
-- [ ] P06.11 Implement simulation start, pause and stop
-- [ ] P06.12 Implement simulation reset
-- [ ] P06.13 Implement event timeline
-- [ ] P06.14 Implement simulation replay
-- [ ] P06.15 Implement configurable virtual scenarios
+- [x] P06.10 Implement scenario lifecycle management
+- [x] P06.11 Implement simulation start, pause and stop
+- [x] P06.12 Implement simulation reset
+- [x] P06.13 Implement event timeline
+- [x] P06.14 Implement simulation replay
+- [x] P06.15 Implement configurable virtual scenarios
 
 **Acceptance** — A seeded configuration reproduces the same offline outcome. Invalid scenarios fail before execution.
 
-- [ ] P06.16 Implement offline operation
-- [ ] P06.17 Implement deterministic test scenarios
-- [ ] P06.18 Add simulation unit tests
+- [x] P06.16 Implement offline operation
+- [x] P06.17 Implement deterministic test scenarios
+- [x] P06.18 Add simulation unit tests
 
 ## Phase 7 — Social Engineering Awareness
 
 **Acceptance** — For each topic test safe and risky choices with fictional identities, feedback and no free-form authentication fields.
 
-- [ ] P07.01 Network login awareness scenario
-- [ ] P07.02 Router firmware update awareness scenario
-- [ ] P07.03 Public Wi-Fi awareness scenario
-- [ ] P07.04 Hotel Wi-Fi awareness scenario
-- [ ] P07.05 Airport Wi-Fi awareness scenario
-- [ ] P07.06 OAuth permission awareness scenario
-- [ ] P07.07 SSO awareness scenario
-- [ ] P07.08 MFA awareness scenario
-- [ ] P07.09 Passkey awareness scenario
-- [ ] P07.10 QR Code awareness scenario
-- [ ] P07.11 Certificate warning awareness scenario
-- [ ] P07.12 Fake software update awareness scenario
+- [x] P07.01 Network login awareness scenario
+- [x] P07.02 Router firmware update awareness scenario
+- [x] P07.03 Public Wi-Fi awareness scenario
+- [x] P07.04 Hotel Wi-Fi awareness scenario
+- [x] P07.05 Airport Wi-Fi awareness scenario
+- [x] P07.06 OAuth permission awareness scenario
+- [x] P07.07 SSO awareness scenario
+- [x] P07.08 MFA awareness scenario
+- [x] P07.09 Passkey awareness scenario
+- [x] P07.10 QR Code awareness scenario
+- [x] P07.11 Certificate warning awareness scenario
+- [x] P07.12 Fake software update awareness scenario
 
 **Acceptance** — Complete both branches at phone and desktop sizes and verify an explanation for every choice.
 
-- [ ] P07.13 Mobile training preview
-- [ ] P07.14 Desktop training preview
-- [ ] P07.15 Multi-stage educational scenarios
-- [ ] P07.16 Scenario feedback
-- [ ] P07.17 Educational explanations
+- [x] P07.13 Mobile training preview
+- [x] P07.14 Desktop training preview
+- [x] P07.15 Multi-stage educational scenarios
+- [x] P07.16 Scenario feedback
+- [x] P07.17 Educational explanations
 
 **Acceptance** — Verify anonymous totals with no sensitive input, outbound requests, raw answers or identity retention.
 
-- [ ] P07.18 Anonymous interaction metrics
-- [ ] P07.19 Training result summary
-- [ ] P07.20 Add privacy and isolation tests
+- [x] P07.18 Anonymous interaction metrics
+- [x] P07.19 Training result summary
+- [x] P07.20 Add privacy and isolation tests
 
 ## Phase 8 — Template Designer
 
 **Acceptance** — Edit each supported property and verify the resulting local document in both viewport sizes.
 
-- [ ] P08.01 Create visual template editor
-- [ ] P08.02 Create reusable training components
-- [ ] P08.03 Implement text editing
-- [ ] P08.04 Implement color customization
-- [ ] P08.05 Implement typography customization
-- [ ] P08.06 Implement layout customization
-- [ ] P08.07 Implement mobile preview
-- [ ] P08.08 Implement desktop preview
+- [x] P08.01 Create visual template editor
+- [x] P08.02 Create reusable training components
+- [x] P08.03 Implement text editing
+- [x] P08.04 Implement color customization
+- [x] P08.05 Implement typography customization
+- [x] P08.06 Implement layout customization
+- [x] P08.07 Implement mobile preview
+- [x] P08.08 Implement desktop preview
 
 **Acceptance** — Render all three locales, verify Persian direction and keyboard order, and test missing translations.
 
-- [ ] P08.09 Implement multilingual templates
-- [ ] P08.10 Implement RTL support
-- [ ] P08.11 Implement Persian language support
-- [ ] P08.12 Implement English language support
-- [ ] P08.13 Implement German language support
+- [x] P08.09 Implement multilingual templates
+- [x] P08.10 Implement RTL support
+- [x] P08.11 Implement Persian language support
+- [x] P08.12 Implement English language support
+- [x] P08.13 Implement German language support
 
 **Acceptance** — Round-trip a versioned template. Reject unknown versions, executable content, external requests and sensitive fields.
 
-- [ ] P08.14 Implement template versioning
-- [ ] P08.15 Implement template validation
-- [ ] P08.16 Implement safe local template import
-- [ ] P08.17 Implement template export
-- [ ] P08.18 Prevent external form submissions
-- [ ] P08.19 Prevent collection of sensitive input
-- [ ] P08.20 Add template tests
+- [x] P08.14 Implement template versioning
+- [x] P08.15 Implement template validation
+- [x] P08.16 Implement safe local template import
+- [x] P08.17 Implement template export
+- [x] P08.18 Prevent external form submissions
+- [x] P08.19 Prevent collection of sensitive input
+- [x] P08.20 Add template tests
 
 ## Phase 9 — Scenario Builder
 
 **Acceptance** — Build a branching graph from the keyboard and pointer and verify each path terminates in feedback.
 
-- [ ] P09.01 Implement graphical scenario editor
-- [ ] P09.02 Implement node-based workflow
-- [ ] P09.03 Implement scenario conditions
-- [ ] P09.04 Implement educational decision branches
-- [ ] P09.05 Implement virtual network events
-- [ ] P09.06 Implement training feedback nodes
+- [x] P09.01 Implement graphical scenario editor
+- [x] P09.02 Implement node-based workflow
+- [x] P09.03 Implement scenario conditions
+- [x] P09.04 Implement educational decision branches
+- [x] P09.05 Implement virtual network events
+- [x] P09.06 Implement training feedback nodes
 
 **Acceptance** — Reject cycles, missing nodes and unknown versions. Saved and reimported graphs replay identically.
 
-- [ ] P09.07 Implement scenario validation
-- [ ] P09.08 Implement scenario preview
-- [ ] P09.09 Implement scenario save and load
-- [ ] P09.10 Implement scenario import and export
-- [ ] P09.11 Implement scenario versioning
-- [ ] P09.12 Implement scenario replay
-- [ ] P09.13 Add workflow tests
+- [x] P09.07 Implement scenario validation
+- [x] P09.08 Implement scenario preview
+- [x] P09.09 Implement scenario save and load
+- [x] P09.10 Implement scenario import and export
+- [x] P09.11 Implement scenario versioning
+- [x] P09.12 Implement scenario replay
+- [x] P09.13 Add workflow tests
 
 ## Phase 10 — Backend API
 
@@ -564,20 +564,21 @@ observations, so they remain unchecked. There is no live network source.
 - [ ] P18.13 Perform final review
 - [ ] P18.14 Publish approved v2.0.0 release
 
-### P05 verification status
+### P05–P09 verification status
 
 P05.01–18 implemented for the synthetic scope in 15e9b9a and tested on
-Kali ARM64. See TEST_REPORT.md and docs/DEFENSE.md. Boxes remain open
-pending verified remote delivery under AGENTS.md.
+Kali ARM64. See TEST_REPORT.md and docs/DEFENSE.md.
 
 Orbit preview provides partial P12/P13 evidence. English only by user request. No full phase closure.
 
-P06.01–18 synthetic implementation tested at 440902c. Remote verification pending before checkbox closure.
+P06.01–18 synthetic implementation tested at 440902c.
 
 Mac link display verified independently of P03/P04 hardware acceptance. Real scanner and accuracy checks remain open.
 
-P07.01–20 implemented and tested locally at dab754b. Checkboxes pending verified remote delivery per AGENTS.md.
+P07.01–20 implemented and tested locally at dab754b.
 
-P08.01–20 implemented for static lesson cards and tested on Kali at 3b68656. Pending verified remote delivery before checkbox closure.
+P08.01–20 implemented for static lesson cards and tested on Kali at 3b68656.
 
 P09.01–13 tested locally and on Kali through 1803779. See TEST_REPORT.md for acceptance evidence.
+
+Verified origin/v2-development at bf00de9 including P05–P08 through 82253ac. Closure applies to the documented offline scope only.

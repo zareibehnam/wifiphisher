@@ -129,3 +129,5 @@ P07 adds desktop/Awareness.tsx, lessons.ts, awareness.css and check-awareness.cj
 P08 adds desktop/Designer.tsx, designer.css, template.ts, template-files.cjs, examples and tests. See TEST_REPORT.md for Kali evidence.
 
 P09 implemented in e92b013 with keyboard test, feedback and navigation refinements through 1803779. See desktop/Builder.tsx, desktop/workflow.ts, the two example scenarios and TEST_REPORT.md.
+
+Verified the phase nine implementation and earlier offline phases at origin/v2-development bf00de9. Recorded the verified synthetic scope in TODO.md and updated the handoff.

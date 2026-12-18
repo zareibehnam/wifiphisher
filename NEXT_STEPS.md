@@ -7,17 +7,10 @@ branch with GitHub and repeat the [checks](CONTRIBUTING.md). Reproduce the
 The [P03 physical checklist](tests/hardware/README.md) is pending. P04.01 has
 no live implementation. P04.02–08 have only synthetic display evidence.
 Keep real acceptance separate. P05 synthetic checks passed. Review
-[results](TEST_REPORT.md) and [limitations](docs/DEFENSE.md). Verify
-authorized remote delivery before closing P05.01–18.
+[results](TEST_REPORT.md) and [limitations](docs/DEFENSE.md).
 
-Review Orbit keyboard accessibility and native file chooser interaction before closing desktop tasks.
-
-P06 local verification complete. Review remote delivery before closing items.
-
-For a Mac link retest, follow README.md and run the Electron lab test with --check-link. Keep physical scanner acceptance separate.
-
-P07 local acceptance passed. Verify authorized remote delivery before closing P07. Review the P08 offline design scope independently.
-
-P08 local checks passed. Verify authorized remote delivery before closing items and review P09 separately.
-
-Review graph evidence and the independent P10 API scope before new backend work.
+P05–P09 offline work reached origin at bf00de9. Review the P10 API scope
+and preserve isolation of simulation inputs. Keep the P03 physical checklist
+open. Use README.md to retest the optional Mac connection display.
+Review native file picker interaction and keyboard accessibility before
+closing the remaining desktop tasks.
