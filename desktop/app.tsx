@@ -135,6 +135,32 @@ function App() {
   const [mac, setMac] = state(window.lab.startLink);
   const [light, setLight] = state(localStorage.theme === "light");
 
+  useEffect(() => {
+    document.body.classList.toggle("light", light);
+    localStorage.theme = light ? "light" : "dark";
+  }, [light]);
+  const toggles = (
+    <>
+      <button
+        id="theme"
+        aria-label={"Toggle theme"}
+        onClick={() => setLight(!light)}
+      >
+        {light ? <Moon /> : <Sun />}
+      </button>
+    </>
+  );
+  if (mac) return <MacLink back={() => setMac(false)} theme={toggles} />;
+  return <LabSession toggles={toggles} onLive={() => setMac(true)} />;
+}
+// Synthetic datasets and histories belong only to a mounted lab session.
+function LabSession({
+  toggles,
+  onLive,
+}: {
+  toggles: React.ReactNode;
+  onLive: () => void;
+}) {
   const labels =
     "Overview|Networks|Channels|Signal monitor|Hardware|Security|Alerts|PCAP viewer|Reports|Activity log|Settings|Simulation|Awareness|Designer|Builder".split(
       "|",
@@ -231,15 +257,10 @@ function App() {
   }
   useEffect(load, []);
   useEffect(() => {
-    if (!mac)
-      document
-        .querySelector('aside [aria-current="page"]')
-        ?.scrollIntoView({ block: "nearest" });
-  }, [page, mac]);
-  useEffect(() => {
-    document.body.classList.toggle("light", light);
-    localStorage.theme = light ? "light" : "dark";
-  }, [light]);
+    document
+      .querySelector('aside [aria-current="page"]')
+      ?.scrollIntoView({ block: "nearest" });
+  }, [page]);
   useEffect(() => {
     if (!playing) return;
     const id = setInterval(() => {
@@ -255,17 +276,6 @@ function App() {
     channels = scan?.channels || [];
   const name = (n: Net) => n.ssid || "Hidden";
   const empty = <p className="empty">{"Nothing to display"}</p>;
-  const toggles = (
-    <>
-      <button
-        id="theme"
-        aria-label={"Toggle theme"}
-        onClick={() => setLight(!light)}
-      >
-        {light ? <Moon /> : <Sun />}
-      </button>
-    </>
-  );
   const heading = (title: string, target?: number) => (
     <div className="row">
       <h2>{title}</h2>
@@ -608,7 +618,7 @@ function App() {
       </section>
     );
   }
-  if (mac) return <MacLink back={() => setMac(false)} theme={toggles} />;
+
   return (
     <div className="shell">
       <aside>
@@ -640,7 +650,7 @@ function App() {
             mac={false}
             change={(on) => {
               play(false);
-              setMac(on);
+              if (on) onLive();
             }}
           />
           <div className="flex">

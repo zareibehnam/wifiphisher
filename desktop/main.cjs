@@ -5,7 +5,8 @@ const path = require("node:path"),
 const url = require("node:url").pathToFileURL(
   path.join(__dirname, "index.html"),
 ).href;
-const test = process.argv.includes("--lab-test");
+const verifyLive = process.argv.includes("--verify-live");
+const test = process.argv.includes("--lab-test") || verifyLive;
 if (test)
   app.setPath(
     "userData",
@@ -50,7 +51,9 @@ app.whenReady().then(async () => {
             ? ["--start-link"]
             : process.argv.includes("--awareness-view")
               ? ["--start-awareness"]
-              : [],
+              : test && !verifyLive
+                ? []
+                : ["--start-link"],
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
@@ -67,6 +70,10 @@ app.whenReady().then(async () => {
   let capture;
   ipcMain.handle("lab", async (e, op, o = {}) => {
     if (test) checks.ipc++;
+    if (verifyLive && op !== "mac-link") {
+      checks.unexpected = op;
+      throw Error("Non-link request during live startup");
+    }
     if (
       e.sender !== w.webContents ||
       e.senderFrame !== w.webContents.mainFrame ||
@@ -170,7 +177,10 @@ app.whenReady().then(async () => {
   });
   await w.loadURL(url);
   if (test)
-    require("./test.cjs")(w, checks)
+    (verifyLive ? require("./verify-live.cjs") : require("./test.cjs"))(
+      w,
+      checks,
+    )
       .then(() => app.quit())
       .catch((err) => {
         console.error(err);

@@ -221,3 +221,5 @@ choice condition is false before a decision. A structurally valid branch
 may not execute for a given snapshot. Answers are transient route indices.
 Saved graphs contain only the definition and optional static v1 cards.
 The maximum scenario file size is 256 KiB. No network or telemetry inputs.
+
+The default view mounts only MacLink. LabSession initializes fixtures on explicit selection and unmounts on return to live metrics. The dedicated --verify-live run rejects all IPC except mac-link.

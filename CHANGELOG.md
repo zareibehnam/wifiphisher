@@ -38,3 +38,5 @@ Added twelve branching awareness lessons, phone and desktop previews, decision f
 Added the English Designer with multilingual teaching cards, responsive previews and local v1 JSON files.
 
 Added Builder for offline decision graphs, conditions, simulation events, attached training cards, validation, JSON files and replay.
+
+Default to current Mac Wi-Fi metrics and release temporary lab state when leaving Simulation.

@@ -112,3 +112,11 @@ Export to a new JSON file before leaving. Import reads the graph, not the
 participant's previous selections. The example files are
 [Guest network](desktop/examples/guest.scenario.json) and
 [Connection recovery](desktop/examples/recovery.scenario.json).
+
+## Normal startup
+
+Orbit opens Mac Wi-Fi by default. Keep Orbit-WiFi.command running on the
+Mac with the VM powered on. The live view only reads current-link metrics.
+If fresh samples stop, the status changes without loading sample networks.
+Select Simulation explicitly to start a separate temporary session. Switching
+back discards that session, including unsaved edits. Export drafts first.
