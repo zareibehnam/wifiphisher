@@ -18,3 +18,10 @@ worked without changing global credentials. No change to master.
 * [Evidence](TEST_REPORT.md) supports proceeding with independent services.
   The inherited key, logging, broad cleanup and packaging are release risks.
   Kali hardware verification and remote CI remain open.
+
+## 2026-12-18 • Core contracts
+
+Confirmed e2b7572 at origin and reviewed the Phase 1 exclusions. Added
+core/__init__.py, core/events.py and tests/unit/test_contracts.py. Updated
+ARCHITECTURE.md, CONTRIBUTING.md and the session records. Portable health
+and settings checks run on the developer host. See TEST_REPORT.md.

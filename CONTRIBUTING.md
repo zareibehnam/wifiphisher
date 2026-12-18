@@ -19,9 +19,9 @@ python -m pip install -r requirements-dev.txt
 python -m scripts.baseline | diff -u docs/baseline.json -
 python -m unittest discover -s tests/unit
 python -m pytest -q tests/unit
-ruff check scripts tests/unit
-ruff format --check scripts tests/unit
-mypy --strict --explicit-package-bases scripts tests/unit
+ruff check core scripts tests/unit
+ruff format --check core scripts tests/unit
+mypy --strict --explicit-package-bases core scripts tests/unit
 git diff --check
 git diff --cached --check
 ```

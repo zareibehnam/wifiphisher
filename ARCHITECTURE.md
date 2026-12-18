@@ -47,3 +47,13 @@ Evaluate React Flow for workflows and Monaco only if structured editing needs it
 Test RTL Persian, English and German with Vitest and Playwright. Use pytest for
 Python checks. Verify licenses, offline behavior, package contents and a clean
 Kali install before adopting electron-builder and Debian distribution.
+
+## ADR 5 • Core contracts
+
+Use Python 3.12+ standard-library types in core. Settings.parse accepts only
+offline operation and a 1–30 second per-operation timeout, defaulting to five.
+An injected Service must tolerate stop after partial startup. Health checks
+the interpreter and SQLite binding without touching a database. Readiness
+does not certify Linux, hardware or desktop support. Events are synchronous
+and ordered. Only fixed event codes and version enter logs. Subscribers must
+be nonblocking. Each registration returns an idempotent removal function.

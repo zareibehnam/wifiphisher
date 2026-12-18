@@ -4,7 +4,7 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 ## Project management
 
-- [ ] P00.01 Maintain the ten root documents listed in AGENTS.md and README.md. Verify local links, all 18 phases, unique IDs and remote delivery.
+- [x] P00.01 Maintain the ten root documents listed in AGENTS.md and README.md. Verify local links, all 18 phases, unique IDs and remote delivery.
 
 ## Phase 1 — Repository Audit
 

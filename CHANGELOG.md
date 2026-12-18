@@ -8,3 +8,5 @@
   and session recovery. Replaced the development branch introduction.
 
 Earlier history remains in [CHANGELOG](CHANGELOG).
+
+* Defined typed service contracts, offline settings, health checks and fixed event codes.

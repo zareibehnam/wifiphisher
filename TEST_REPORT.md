@@ -29,3 +29,15 @@ new checks cover document links, phase sections, acceptance headings and IDs
 for the original 331 tasks. Corrected the regex flag name flagged by Ruff.
 Format, lint and strict types passed on three files. Both `git diff --check`
 and `git diff --cached --check` passed.
+
+## 2026-12-18 • Core contracts
+
+The new test failed import before implementation. Reran the baseline diff and
+both runners from P01. 11 tests passed, including six invalid-setting subcases
+inside one test. Verified imports with site packages disabled, failed probes,
+event ordering, removal and log privacy. Corrected timeout error typing and
+documented the two fault-isolation boundaries flagged by lint.
+
+* `ruff check core scripts tests/unit` passed.
+* `ruff format --check core scripts tests/unit` passed on 6 files.
+* `mypy --strict --explicit-package-bases core scripts tests/unit` passed on 6 files.
