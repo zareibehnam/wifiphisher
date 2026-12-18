@@ -1,5 +1,5 @@
 const fs = require("node:fs/promises");
-module.exports = async (w) => {
+module.exports = async (w, checks) => {
   const run = (fn) =>
     w.webContents.executeJavaScript("(" + fn.toString() + ")()");
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -32,6 +32,7 @@ module.exports = async (w) => {
   });
   if (process.argv.includes("--check-link"))
     await require("./check-link.cjs")(w);
+  await require("./check-awareness.cjs")(w, run, checks);
   await pause(350);
   await fs.writeFile(
     "../orbit.png",
@@ -218,6 +219,6 @@ module.exports = async (w) => {
   )
     throw Error("overflow");
   console.log(
-    "PASS: 12 pages, isolation, IPC rejection, search, empty, replay, hardware, scenarios, threshold, mute, PCAP, theme, resize",
+    "PASS: 13 pages, isolation, IPC rejection, search, empty, replay, hardware, scenarios, threshold, mute, PCAP, theme, resize",
   );
 };

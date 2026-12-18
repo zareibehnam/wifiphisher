@@ -12,6 +12,7 @@ if (test)
     path.join(app.getPath("temp"), "orbit-test-" + process.pid),
   );
 const jobs = new Set();
+const checks = { ipc: 0, requests: 0 };
 function python(mod, args) {
   if (jobs.size >= 10) throw Error();
   return new Promise((resolve, reject) => {
@@ -43,7 +44,9 @@ app.whenReady().then(async () => {
     webPreferences: {
       additionalArguments: process.argv.includes("--mac-view")
         ? ["--start-link"]
-        : [],
+        : process.argv.includes("--awareness-view")
+          ? ["--start-awareness"]
+          : [],
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
@@ -51,13 +54,15 @@ app.whenReady().then(async () => {
     },
   });
   session.defaultSession.setPermissionRequestHandler((_, __, cb) => cb(false));
-  session.defaultSession.webRequest.onBeforeRequest((d, cb) =>
-    cb({ cancel: !d.url.startsWith("file:") && !d.url.startsWith("data:") }),
-  );
+  session.defaultSession.webRequest.onBeforeRequest((d, cb) => {
+    if (test) checks.requests++;
+    cb({ cancel: !d.url.startsWith("file:") && !d.url.startsWith("data:") });
+  });
   w.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   w.webContents.on("will-navigate", (e) => e.preventDefault());
   let capture;
   ipcMain.handle("lab", async (e, op, o = {}) => {
+    if (test) checks.ipc++;
     if (
       e.sender !== w.webContents ||
       e.senderFrame !== w.webContents.mainFrame ||
@@ -159,7 +164,7 @@ app.whenReady().then(async () => {
   });
   await w.loadURL(url);
   if (test)
-    require("./test.cjs")(w)
+    require("./test.cjs")(w, checks)
       .then(() => app.quit())
       .catch((err) => {
         console.error(err);

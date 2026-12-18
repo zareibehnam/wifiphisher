@@ -1,6 +1,7 @@
+import { Awareness } from "./Awareness";
 import { MacLink, Source } from "./MacLink";
 import { Simulation } from "./Simulation";
-import { Workflow } from "lucide-react";
+import { Workflow, GraduationCap } from "lucide-react";
 import { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -93,7 +94,11 @@ type Policy = {
 };
 declare global {
   interface Window {
-    lab: { startLink: boolean; request<T>(op: string, o?: object): Promise<T> };
+    lab: {
+      startLink: boolean;
+      training: boolean;
+      request<T>(op: string, o?: object): Promise<T>;
+    };
   }
 }
 const ask = window.lab.request;
@@ -110,6 +115,7 @@ const icons = [
   ScrollText,
   Settings,
   Workflow,
+  GraduationCap,
 ];
 const colors = ["#29d6b2", "#9990ff", "#ffa56e", "#55bcff"];
 const initial: Policy = {
@@ -124,10 +130,10 @@ function App() {
   const [light, setLight] = state(localStorage.theme === "light");
 
   const labels =
-    "Overview|Networks|Channels|Signal monitor|Hardware|Security|Alerts|PCAP viewer|Reports|Activity log|Settings|Simulation".split(
+    "Overview|Networks|Channels|Signal monitor|Hardware|Security|Alerts|PCAP viewer|Reports|Activity log|Settings|Simulation|Awareness".split(
       "|",
     );
-  const [page, go] = state(0),
+  const [page, go] = state(window.lab.training ? 12 : 0),
     [scan, setScan] = state<Scan>(),
     [hw, setHW] = state<HW[]>([]),
     [review, setReview] = state<Review>(),
@@ -896,6 +902,7 @@ function App() {
               </section>
             )}
             {page === 11 && <Simulation note={note} />}
+            {page === 12 && <Awareness />}
             {page === 10 && (
               <section className="panel">
                 <div className="flex">{toggles}</div>
