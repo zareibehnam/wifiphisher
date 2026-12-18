@@ -1,3 +1,4 @@
+import { MacLink, Source } from "./MacLink";
 import { Simulation } from "./Simulation";
 import { Workflow } from "lucide-react";
 import { useState as state, useEffect } from "react";
@@ -119,6 +120,7 @@ const initial: Policy = {
   mode: "suspect",
 };
 function App() {
+  const [mac, setMac] = state(false);
   const [light, setLight] = state(localStorage.theme === "light");
 
   const labels =
@@ -580,6 +582,7 @@ function App() {
       </section>
     );
   }
+  if (mac) return <MacLink back={() => setMac(false)} theme={toggles} />;
   return (
     <div className="shell">
       <aside>
@@ -607,7 +610,13 @@ function App() {
       <main>
         <header>
           <h1>{labels[page]}</h1>
-          <span className="badge">● {"Offline simulation"}</span>
+          <Source
+            mac={false}
+            change={(on) => {
+              play(false);
+              setMac(on);
+            }}
+          />
           <div className="flex">
             {toggles}
             <button aria-label={labels[6]} onClick={() => nav(6)}>

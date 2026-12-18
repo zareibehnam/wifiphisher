@@ -61,6 +61,7 @@ app.whenReady().then(async () => {
       e.senderFrame.url !== url
     )
       throw Error();
+    if (op === "mac-link") return require("./link.cjs").readLink();
     if (op === "simulate") {
       if (
         !["combined", "recovery", "lookalike", "portal"].includes(o.mode) ||

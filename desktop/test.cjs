@@ -30,6 +30,8 @@ module.exports = async (w) => {
     )
       throw Error("local access");
   });
+  if (process.argv.includes("--check-link"))
+    await require("./check-link.cjs")(w);
   await pause(350);
   await fs.writeFile(
     "../orbit.png",

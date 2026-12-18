@@ -415,3 +415,36 @@ summary {
   color: var(--accent);
   margin-bottom: 10px;
 }
+.source {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.source button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+.source button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.mac {
+  max-width: 1280px;
+  height: 100vh;
+  margin: auto;
+}
+.mac .legend {
+  color: var(--accent);
+}
+.mac .metric strong {
+  font-size: 23px;
+}
+header {
+  flex-wrap: wrap;
+}
