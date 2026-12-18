@@ -1,0 +1,21 @@
+{
+  "commits": 801,
+  "duplicate_data_groups": 21,
+  "license_blob": "9cecc1d4669ee8af2ca727a5d8cde10cd8b2d7cc",
+  "python_files": 35,
+  "revision": "8416364ebcc3282d3b8d144b3419c9c03c4f0bb2",
+  "syntax_warnings": [
+    "wifiphisher/common/sniffer.py:58",
+    "wifiphisher/common/sniffer.py:59",
+    "wifiphisher/common/sniffer.py:63"
+  ],
+  "test_definitions": {
+    "tests/test_deauth.py": 29,
+    "tests/test_extensions.py": 2,
+    "tests/test_interfaces.py": 82,
+    "tests/test_lure10.py": 9,
+    "tests/test_oauth_login.py": 3,
+    "tests/test_victims.py": 3
+  },
+  "tracked_files": 136
+}

@@ -1,0 +1,4 @@
+# Optional quality checks. The baseline uses only Python and Git.
+mypy==2.5.0
+pytest==9.2.0
+ruff==0.17.8

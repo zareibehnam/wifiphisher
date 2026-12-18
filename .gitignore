@@ -67,3 +67,7 @@ wifiphisher/data/phishing-pages/plugin_update/static/update/*
 
 # vscode
 .vscode/
+
+# Local v2 tooling
+.venv/
+.ruff_cache/
