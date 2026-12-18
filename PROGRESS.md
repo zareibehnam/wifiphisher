@@ -94,3 +94,12 @@ Verified 2d263d6 on GitHub. Added core/scanner/exports.py, scripts/scanner.py
 and tests/unit/test_scanner_exports.py. Updated ARCHITECTURE.md, TODO.md
 and session documents. The same selection feeds all formats. Charts separate
 center frequencies even when channel numbers coincide.
+
+## 2026-12-18 • P04 visual report
+
+Verified 0b81438 on GitHub. Added core/scanner/report.{py,css},
+tests/unit/test_scanner_report.py and docs/SCANNER.md. Updated scripts/scanner.py,
+tests/unit/test_plan.py, README.md, ARCHITECTURE.md and session records.
+Checked a desktop rendering and a 390 px embedded viewport. Corrected the
+frequency chart color and verified distinct scales. The report is local
+HTML. No Electron integration was attempted.

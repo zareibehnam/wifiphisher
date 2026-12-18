@@ -26,6 +26,14 @@ The [hardware guide](docs/HARDWARE.md) covers the optional local Linux
 provider and diagnostic codes. [Physical checks](tests/hardware/README.md)
 are still pending.
 
+## Explore the synthetic Wi-Fi lab
+
+Run `python3 -S -m scripts.scanner` for the offline timeline or
+`python3 -S -m scripts.scanner --format html > wifi-lab.html` for an expandable
+local report. Use a fresh output filename. The [lab guide](docs/SCANNER.md)
+covers search, filters, charts, security indicators and CSV/JSON exports.
+The lab has no live discovery or device input.
+
 ## Development guide
 
 | Need | Start here |

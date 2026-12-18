@@ -120,7 +120,9 @@ The following checkboxes require [Kali evidence](tests/hardware/README.md).
 
 ## Phase 4 — Network Scanner and Analysis
 
-Synthetic work is independent of P03 hardware acceptance. P04.01 is deferred. P04.02–08 retain a separate real-observation requirement. No live network source is connected.
+[Offline lab](docs/SCANNER.md) • P04.01 is deferred. P04.02–08 are implemented and
+verified with fictional data. Their original acceptance also requires real
+observations, so they remain unchecked. There is no live network source.
 
 **Acceptance** — Compare fields with authorized passive read-only observations and synthetic fixtures. Do not initiate traffic.
 
@@ -156,8 +158,8 @@ Synthetic work is independent of P03 hardware acceptance. P04.01 is deferred. P0
 **Acceptance** — Round-trip synthetic rows with Unicode and escaping. Prevent spreadsheet formula evaluation and pass the mock suite.
 
 - [x] P04.23 Implement mock scanner
-- [ ] P04.24 Implement JSON export
-- [ ] P04.25 Implement CSV export
+- [x] P04.24 Implement JSON export
+- [x] P04.25 Implement CSV export
 - [ ] P04.26 Add scanner tests
 
 ## Phase 5 — Defensive Security Modules

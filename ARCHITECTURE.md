@@ -140,3 +140,10 @@ or control-bearing SSIDs with a reversible text prefix. Only SSIDs contain
 free-form text. Other fields are constrained identifiers, numbers, enums or
 machine-generated arrays. See [CSV injection risks](https://community.owasp.org/attacks/CSV_Injection).
 No spreadsheet client or re-export behavior is assumed.
+
+## ADR 13 • Portable chart view
+
+The same Selection feeds terminal, CSV, JSON and HTML. For offline use,
+embed trusted CSS and inline signal graphics at generation time. The HTML
+allows native keyboard disclosure without scripts, forms or external assets.
+Package report.css alongside report.py in any future v2 distribution.

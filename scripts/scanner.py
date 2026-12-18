@@ -6,10 +6,11 @@ import sys
 from core.hardware import Band
 from core.scanner import PMF, Auth, Generation
 from core.scanner.exports import as_csv, as_json, as_text
+from core.scanner.report import as_html
 from core.scanner.selection import Query, Sort, select
 
 _BANDS = {"2.4": Band.GHZ2, "5": Band.GHZ5, "6": Band.GHZ6}
-_FORMATS = {"text": as_text, "json": as_json, "csv": as_csv}
+_FORMATS = {"text": as_text, "json": as_json, "csv": as_csv, "html": as_html}
 
 
 def main(argv: list[str] | None = None) -> int:

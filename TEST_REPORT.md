@@ -160,3 +160,18 @@ characters, quotes, Unicode, dangerous cell prefixes, empty results, restricted
 arguments and input isolation. No spreadsheet application was run.
 `python -S -m scripts.scanner --channel 1` showed separate 2412 and 5955 MHz
 rows and independent percentages.
+
+## 2026-12-18 • Offline chart review
+
+The initial report test failed import before implementation. Reran the
+P01 snapshot comparison and both suites. Unittest and pytest passed the
+same 79 tests, with 25 pytest subtests. The P02 lint, format and strict
+type commands passed on 27 files. Tests cover a single missing sample,
+escaped HTML, empty selections, filtered chart totals and the absence of
+scripts, handlers, forms and external resources.
+
+Generated the three [sample formats](docs/SCANNER.md) with site packages
+disabled. Inspected Chrome screenshots at desktop width and inside a 390 px
+viewport. Fixed a CSS rule that made both chart series the same color. No
+hardware, radio traffic, actual network observations or live security tests
+were involved.
