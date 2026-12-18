@@ -234,6 +234,7 @@ export function Builder() {
     });
     const path = replay && previous ? previous : [];
     walk(graph, sample.frames, path);
+    document.querySelector("main")?.scrollTo(0, 0);
     load(sample.frames);
     respond(path);
   }
@@ -259,7 +260,9 @@ export function Builder() {
               <strong>
                 #{v.id} · {title(graph.nodes.find((n) => n.id === v.id)!)}
               </strong>
-              {v.via && <em>{v.via}</em>}
+              {v.via && (
+                <em className={v.via === "Risky" ? "warn" : ""}>{v.via}</em>
+              )}
               <p>{v.message}</p>
             </li>
           ))}

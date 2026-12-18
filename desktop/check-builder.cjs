@@ -128,10 +128,25 @@ module.exports = async (w, run, checks) => {
     await waitFor(() =>
       document.querySelector("#flow-status").innerText.includes("failed"),
     );
+    chosen = path.join(__dirname, "examples", "recovery.scenario.json");
+    await click("#load-flow");
+    await waitFor(() => document.querySelectorAll("[data-node]").length === 7);
+    await click("#play-flow");
+    await waitFor(() => !!document.querySelector("[data-answer]"));
+    await click('[data-answer="1"]');
+    await waitFor(() => !!document.querySelector(".paper"));
+    assert.equal(
+      await run(() => document.querySelector("#terminal").textContent),
+      "Feedback reached · #7",
+    );
+    assert.equal(
+      await run(() => document.querySelectorAll(".flow-preview li").length),
+      5,
+    );
     assert.equal(checks.requests, before);
     await click('[data-nav="0"]');
     console.log(
-      "PASS: Builder keyboard and mouse edits, both endings, card, preview, export/import, replay, invalid version, no renderer requests; native file pickers stubbed",
+      "PASS: Builder keyboard and mouse edits, both endings, simulated disconnect condition and recovery, card, preview, export/import, replay, invalid version, no renderer requests; native file pickers stubbed",
     );
   } finally {
     dialog.showOpenDialog = oldOpen;

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "start": 1,
+  "seed": 42,
+  "nodes": [
+    {
+      "id": 1,
+      "kind": "Event",
+      "option": 3,
+      "to": [
+        2
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "Decision",
+      "option": 2,
+      "to": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "Feedback",
+      "option": 0,
+      "to": []
+    },
+    {
+      "id": 4,
+      "kind": "Feedback",
+      "option": 1,
+      "to": []
+    }
+  ]
+}

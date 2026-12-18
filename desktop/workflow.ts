@@ -157,7 +157,7 @@ export function walk(
         if (path !== 0 && path !== 1) throw Error("Invalid choice");
         safe = path === 0;
         feedback = l.first[safe ? "safe" : "risky"][1];
-        message = feedback;
+        message = l.scene + " — " + l.first[safe ? "safe" : "risky"][0];
         break;
       }
       case "Condition": {
@@ -167,7 +167,7 @@ export function walk(
           safe,
         ][n.option];
         path = match ? 0 : 1;
-        message = title(n);
+        message = "Condition evaluated against the current simulation state.";
         break;
       }
       case "Feedback":
@@ -176,7 +176,7 @@ export function walk(
           {
             id,
             message:
-              feedback ||
+              (feedback ? feedback + " " : "") +
               [
                 "Verify unexpected requests through an independent channel.",
                 "Pause and check the source before acting.",
