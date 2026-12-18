@@ -161,3 +161,6 @@ fixed lab request interface. Python runs per request with bounded output
 and timeout. Synthetic hardware, scanner and independent defense fixtures
 remain separate. Build in desktop with npm ci and npm run build. Run npm
 start or npm test with a graphical session (xvfb-run -a npm test on Linux).
+
+## Phase 6
+The pure Python engine precomputes immutable frames. Orbit controls playback locally. Seed selects the affected client. DHCP and DNS are symbolic and portal training is text only.

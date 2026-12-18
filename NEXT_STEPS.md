@@ -11,3 +11,5 @@ Keep real acceptance separate. P05 synthetic checks passed. Review
 authorized remote delivery before closing P05.01–18.
 
 Review Orbit keyboard accessibility and native file chooser interaction before closing desktop tasks.
+
+P06 local verification complete. Review remote delivery before closing items.

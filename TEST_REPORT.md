@@ -204,3 +204,6 @@ No physical performance or detection accuracy is implied.
 
 ## Orbit desktop
 npm run build passed on macOS. Electron --lab-test on Kali ARM64 under Xvfb passed 11 views, search, empty state, playback, hardware scenarios, threshold, mute, isolation, IPC rejection, theme and resize. File dialogs were stubbed for valid and malformed USER0 files and three byte-identical scanner exports. A separate gio launch on XFCE produced the Orbit window at 1270x735 despite a D-Bus scope warning.
+
+## P06 Kali ARM64
+440902c passed python -S -W error -m unittest discover -s tests/unit and pytest on 94 cases plus 25 pytest subtests. Baseline, Ruff, formatting and strict mypy passed on 33 sources. Electron --lab-test under Xvfb passed 12 views, invalid client count, start, pause, resume, stop, replay and reset. Unit tests guard file, socket and subprocess entry points during replay. No physical tests.

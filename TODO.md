@@ -571,3 +571,5 @@ Kali ARM64. See TEST_REPORT.md and docs/DEFENSE.md. Boxes remain open
 pending verified remote delivery under AGENTS.md.
 
 Orbit preview provides partial P12/P13 evidence. English only by user request. No full phase closure.
+
+P06.01–18 synthetic implementation tested at 440902c. Remote verification pending before checkbox closure.

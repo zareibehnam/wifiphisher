@@ -28,3 +28,5 @@ Earlier history remains in [CHANGELOG](CHANGELOG).
 Added synthetic inventory comparisons, scoped suppressions, risk explanations, bounded event history and a restricted PCAP metadata viewer.
 
 Orbit desktop preview covers synthetic hardware, signals, channels, alert policies, PCAP and reports.
+
+Added four offline Simulation lessons with deterministic topology playback.

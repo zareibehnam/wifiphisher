@@ -119,3 +119,5 @@ docs/DEFENSE.md and README/architecture guidance. See TEST_REPORT.md for
 the Kali run. No live input or external publication. Remote delivery pending.
 
 Orbit preview built on macOS and tested on Kali ARM64 using Electron 40.10.6. Source in desktop/. Guest launcher installed per user.
+
+P06 at 440902c adds core/simulation.py, CLI, isolation tests and desktop/Simulation.tsx. Verified on Kali ARM64.

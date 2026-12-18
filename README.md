@@ -55,3 +55,7 @@ Distributed under [GNU GPL version 3](LICENSE.txt), without warranty.
 Run `python3 -S -m scripts.defense` or follow the [offline guide](docs/DEFENSE.md).
 
 Orbit desktop is available for synthetic review. See [architecture](ARCHITECTURE.md).
+
+## Simulation
+
+Select Simulation in Orbit, choose a lesson, 1–8 clients and a seed from 0 to 999999. Start, pause and select a past event to inspect its state. Leaving the page ends playback. Run `python3 -S -m scripts.simulation --mode combined --seed 42 --clients 3` for JSON.
