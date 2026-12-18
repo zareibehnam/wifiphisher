@@ -25,3 +25,10 @@ Confirmed e2b7572 at origin and reviewed the Phase 1 exclusions. Added
 core/__init__.py, core/events.py and tests/unit/test_contracts.py. Updated
 ARCHITECTURE.md, CONTRIBUTING.md and the session records. Portable health
 and settings checks run on the developer host. See TEST_REPORT.md.
+
+## 2026-12-18 • Lifecycle
+
+Verified 352c3f1 at origin. Added core/runtime.py and tests/unit/test_runtime.py.
+Extended the isolated import test in tests/unit/test_contracts.py and recorded
+the cleanup contract in ARCHITECTURE.md. The new lifetime tests use only
+fake collaborators. See TEST_REPORT.md for the regression and fix.

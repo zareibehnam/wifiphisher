@@ -57,3 +57,18 @@ the interpreter and SQLite binding without touching a database. Readiness
 does not certify Linux, hardware or desktop support. Events are synchronous
 and ordered. Only fixed event codes and version enter logs. Subscribers must
 be nonblocking. Each registration returns an idempotent removal function.
+
+## ADR 6 • Application lifetime
+
+One core.runtime.Runtime owns an ordered sequence of services for a single
+event loop. A health probe runs before acquisition. A service is registered
+before start so rollback includes the partially started service. Cancel the
+startup task to interrupt startup. Only admit jobs after startup succeeds.
+
+The application calls stop in its shutdown path. Concurrent callers share
+cleanup. Workers are cancelled first. If a worker exceeds its timeout the
+owner receives stop_failed and must retry stop after the worker finishes.
+Services stop in reverse order, each with a separate cooperative timeout.
+A service error is surfaced after attempting the remaining releases.
+An adapter that blocks the event loop or suppresses cancellation cannot be
+forcibly stopped by asyncio. Keep blocking work out of these contracts.

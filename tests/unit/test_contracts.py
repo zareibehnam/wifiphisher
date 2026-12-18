@@ -16,7 +16,7 @@ class ContractTests(unittest.TestCase):
                 sys.executable,
                 "-S",
                 "-c",
-                "import sys, core, core.events; assert not any(name.split('.')[0] == 'wifiphisher' for name in sys.modules)",
+                "import sys, core, core.events, core.runtime; assert not any(name.split('.')[0] == 'wifiphisher' for name in sys.modules)",
             ],
             check=True,
         )

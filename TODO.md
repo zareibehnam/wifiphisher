@@ -45,7 +45,7 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 **Acceptance** — Defaults are offline. Reject unknown keys, unsafe modes and out-of-range values before startup.
 
-- [ ] P02.04 Implement configuration management
+- [x] P02.04 Implement configuration management
 
 **Acceptance** — Prove startup order, rollback on partial failure and repeatable stop with fake services.
 
@@ -53,7 +53,7 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 **Acceptance** — Assert stable error codes and structured records with no user data or exception text.
 
-- [ ] P02.06 Implement structured logging
+- [x] P02.06 Implement structured logging
 - [ ] P02.07 Implement centralized error handling
 
 **Acceptance** — Show successful completion, fault handling, cancellation and no pending owned tasks on stop.
@@ -63,7 +63,7 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 **Acceptance** — Test subscription order, unsubscribe and isolation of a failing consumer.
 
-- [ ] P02.10 Implement event management
+- [x] P02.10 Implement event management
 
 **Acceptance** — Prove reverse cleanup continues after one failure and completes after cancellation.
 
@@ -72,9 +72,9 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 **Acceptance** — Report the target version and non-sensitive ready or unavailable results using injected probes.
 
-- [ ] P02.13 Implement environment validation
-- [ ] P02.14 Implement dependency health checks
-- [ ] P02.15 Implement version management
+- [x] P02.13 Implement environment validation
+- [x] P02.14 Implement dependency health checks
+- [x] P02.15 Implement version management
 
 **Acceptance** — Run the isolated unit suite, Ruff and strict type checking on all core files.
 

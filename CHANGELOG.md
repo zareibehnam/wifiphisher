@@ -6,7 +6,7 @@
 * Isolated the branch test command from legacy dependencies and installation.
 * Documented 18 phases, acceptance criteria, project decisions, safety limits
   and session recovery. Replaced the development branch introduction.
+* Defined typed service contracts, offline settings, health checks and fixed event codes.
+* Added service rollback, background jobs and graceful shutdown with cancellation.
 
 Earlier history remains in [CHANGELOG](CHANGELOG).
-
-* Defined typed service contracts, offline settings, health checks and fixed event codes.

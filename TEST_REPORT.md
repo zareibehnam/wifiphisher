@@ -41,3 +41,18 @@ documented the two fault-isolation boundaries flagged by lint.
 * `ruff check core scripts tests/unit` passed.
 * `ruff format --check core scripts tests/unit` passed on 6 files.
 * `mypy --strict --explicit-package-bases core scripts tests/unit` passed on 6 files.
+
+## 2026-12-18 • Service lifetime
+
+The first runtime test failed import before implementation. The regression
+command `python -m pytest -q tests/unit/test_runtime.py -k unresponsive`
+then exposed early resource release when cancellation exceeded its deadline.
+Fixed by retaining services until a stop retry. The full suite covers the
+retry, ordered startup, rollback, failure during rollback, a service timeout,
+concurrent stops, job failure and cancellation of startup and shutdown.
+Moved default settings construction into the instance and documented exception
+translation at the service boundaries after lint review.
+
+Repeated the P01 inventory diff, unittest and pytest commands and the three
+core quality commands above. Both runners passed 22 tests. Ruff and strict
+mypy passed on eight files. No services or wireless adapters were accessed.
