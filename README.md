@@ -69,3 +69,12 @@ Keep its Terminal open. In a newly opened Orbit window select Mac Wi-Fi.
 Use Control-C in the sender window to stop. Changing tabs only stops
 polling in that window. Simulation always uses the fictional fixtures.
 The last snapshot can remain visible after the sender stops.
+
+## Awareness lessons
+
+Open a new Orbit window, select Simulation in the header and Awareness
+in the sidebar. Choose a lesson and make two decisions. The second scene
+depends on the first choice. Use Phone for a 390 px card or Desktop for
+the wider layout. Reset clears all totals. Leaving Awareness also clears
+progress. Changing lessons discards unfinished steps but keeps the counts
+of decisions already made. Repeats count as new attempts.

@@ -221,3 +221,21 @@ switching back to fixtures and the 12-page regression suite. The XFCE
 shortcut also showed Live in a separate window. Expected negative IPC
 and malformed input cases logged errors. A D-Bus scope warning did not
 prevent launch. No nearby networks or client devices were surveyed.
+
+## Phase 7 • Kali ARM64
+
+At dab754b, npm run build on macOS and Electron --lab-test on Kali
+under Xvfb passed. desktop/check-awareness.cjs ran 12 lessons × 4
+combinations of decisions × 2 widths. All 96 paths ended in a summary.
+The aggregate was 192 decisions, 96 safe and 96 risky. Verified explanations,
+distinct follow-ups, no horizontal overflow, no input fields, no new
+renderer requests or lab IPC during lessons, unchanged local and session
+storage and cookies, reset and clearing after navigation. The Phone card
+was 390 CSS pixels inside Electron. No phone OS or physical phone was used.
+
+All 13 views passed the desktop suite. Both Python runners passed 94
+tests with 25 additional pytest subtests. Baseline, Ruff, formatting and
+strict mypy passed on 33 Python files. Expected negative IPC and PCAP cases
+logged errors. A D-Bus warning did not prevent launch. Verified the new
+Awareness window separately on the Kali XFCE desktop. Mac telemetry was
+excluded from this run.

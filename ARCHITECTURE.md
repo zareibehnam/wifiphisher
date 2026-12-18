@@ -177,3 +177,16 @@ remain in memory until leaving the view. Two advancing host timestamps
 establish freshness. Local receipt age over 15 seconds marks a stale value.
 An absent link or unreadable metrics can produce a timestamp-only sample.
 No data is fed into the simulation or detection rules.
+
+## Phase 7 • Decision cards
+
+Fixed English content in desktop/lessons.ts feeds Awareness.tsx. The
+renderer computes the next prompt and keeps only current feedback, lesson
+progress and anonymous counters in component state. Navigation unmounts
+the lesson. This path has no link to CoreWLAN, Python, the activity log,
+persistent storage or external services. Training uses fictional examples
+and never displays a credential form or working QR code.
+
+Background reading for maintainers includes the FTC guides to
+[phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams)
+and [QR code safety](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information).

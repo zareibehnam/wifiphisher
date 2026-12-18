@@ -123,3 +123,5 @@ Orbit preview built on macOS and tested on Kali ARM64 using Electron 40.10.6. So
 P06 at 440902c adds core/simulation.py, CLI, isolation tests and desktop/Simulation.tsx. Verified on Kali ARM64.
 
 Added the English Mac Wi-Fi view, Swift helper and fixed Fusion IPC in bd7e79e. Corrected clock skew handling in 27d25dc. Verified the new Kali shortcut and live chart.
+
+P07 adds desktop/Awareness.tsx, lessons.ts, awareness.css and check-awareness.cjs. Verified branch and session privacy checks on Kali ARM64 at dab754b. See TEST_REPORT.md.

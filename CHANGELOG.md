@@ -32,3 +32,5 @@ Orbit desktop preview covers synthetic hardware, signals, channels, alert polici
 Added four offline Simulation lessons with deterministic topology playback.
 
 Added an optional read-only Mac link chart, a simulation switch and stale data indication.
+
+Added twelve branching awareness lessons, phone and desktop previews, decision feedback and temporary session totals.
