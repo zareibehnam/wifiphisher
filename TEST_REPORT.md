@@ -175,3 +175,14 @@ disabled. Inspected Chrome screenshots at desktop width and inside a 390 px
 viewport. Fixed a CSS rule that made both chart series the same color. No
 hardware, radio traffic, actual network observations or live security tests
 were involved.
+
+## 2026-12-18 • P04 clean clone at 8c95748
+
+Cloned the verified branch with `git clone --no-local --branch v2-development`
+from the local repository into a fresh directory. Ran `python -S -W error -m
+unittest discover -s tests/unit`, the P01 comparison, both normal runners,
+P02 quality checks and Git whitespace checks. All 79 tests passed in each
+run. The same 27 Python files passed Ruff, formatting and strict mypy.
+For each of csv, json and html, piped `python -S -m scripts.scanner --format
+"$fmt" --sort rssi --descending` into cmp against the corresponding sample.
+All three files matched byte for byte. The clone remained clean.

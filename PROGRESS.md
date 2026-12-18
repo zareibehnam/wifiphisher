@@ -103,3 +103,11 @@ tests/unit/test_plan.py, README.md, ARCHITECTURE.md and session records.
 Checked a desktop rendering and a 390 px embedded viewport. Corrected the
 frequency chart color and verified distinct scales. The report is local
 HTML. No Electron integration was attempted.
+
+## 2026-12-18 • P04 review
+
+Confirmed 8c95748 at origin. Reproduced all three sample formats in a clean
+clone. Updated TODO.md, NEXT_STEPS.md, TEST_REPORT.md, CHANGELOG.md and this
+log. Closed the independently verified P04.09–26 tasks. P04.01–08 remain
+open under the original real-observation acceptance criteria. No physical
+P03 check changed and no P05 work was started.

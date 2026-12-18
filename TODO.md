@@ -141,8 +141,8 @@ observations, so they remain unchecked. There is no live network source.
 - [x] P04.10 Implement network sorting
 - [x] P04.11 Implement network search
 - [x] P04.12 Implement signal history
-- [ ] P04.13 Implement channel utilization visualization
-- [ ] P04.14 Implement frequency distribution visualization
+- [x] P04.13 Implement channel utilization visualization
+- [x] P04.14 Implement frequency distribution visualization
 - [x] P04.15 Analyze WPA2 configuration
 
 **Acceptance** — Test known, mixed and unknown indicators against curated fixtures without inferring unsupported capabilities.
@@ -160,7 +160,7 @@ observations, so they remain unchecked. There is no live network source.
 - [x] P04.23 Implement mock scanner
 - [x] P04.24 Implement JSON export
 - [x] P04.25 Implement CSV export
-- [ ] P04.26 Add scanner tests
+- [x] P04.26 Add scanner tests
 
 ## Phase 5 — Defensive Security Modules
 

@@ -19,4 +19,6 @@
 * Added synthetic text, CSV and JSON views with time and label handling.
 * Added an offline HTML report with channel load, frequency counts and expandable signal histories.
 
+* Verified byte-identical synthetic HTML, JSON and CSV exports from a full clean clone.
+
 Earlier history remains in [CHANGELOG](CHANGELOG).

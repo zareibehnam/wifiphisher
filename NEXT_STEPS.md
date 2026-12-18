@@ -1,8 +1,8 @@
 # Resume development
 
 Read the recovery documents in [AGENTS.md](AGENTS.md). Compare the development
-branch with GitHub and repeat the [checks](CONTRIBUTING.md). Verify the
-[offline reports](docs/SCANNER.md) before closing the remaining synthetic tasks.
+branch with GitHub and repeat the [checks](CONTRIBUTING.md). Reproduce the
+[offline reports](docs/SCANNER.md) using the commands in the guide.
 
 The [P03 physical checklist](tests/hardware/README.md) is pending. P04.01 has
 no live implementation. P04.02–08 have only synthetic display evidence.
