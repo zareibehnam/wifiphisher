@@ -1,10 +1,12 @@
 """Read local Linux interface metadata. No traffic, privilege or state changes."""
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 from core.hardware import Adapter, Status
+from core.hardware.capabilities import describe_radios, probe_local
 
 
 def _attribute(path: Path) -> str:
@@ -87,11 +89,16 @@ class LinuxProvider:
     net: Path = Path("/sys/class/net")
     ids: Path = Path("/usr/share/misc")
 
+    probe: Callable[[], str] = probe_local
+
     def read(self) -> tuple[Adapter, ...]:
         """Discard unstable reads rather than reporting false removals."""
         try:
             entries = _enumerate(self.net)
             adapters = tuple(self._describe(entry) for entry in entries)
+            adapters = describe_radios(
+                adapters, tuple(e.phy for e in entries), self.probe
+            )
             if entries != _enumerate(self.net):
                 raise OSError("inventory_changed")
             return adapters

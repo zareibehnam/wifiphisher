@@ -1,0 +1,35 @@
+Wiphy phy1
+	Supported interface modes:
+		 * managed
+		 * AP
+		 * AP/VLAN
+	Band 1:
+		Frequencies:
+			* 2412.0 MHz [1] (18.0 dBm)
+			* 2412.0 MHz [1] (18.0 dBm)
+			* 2484 MHz [14] (disabled)
+	Band 2:
+		Frequencies:
+			* 5180 MHz [36] (20.0 dBm)
+			* 5260 MHz [52] (20.0 dBm) (no IR, radar detection)
+			  DFS state: usable
+			* 5280 MHz [56] (disabled)
+	Band 4:
+		Frequencies:
+			* 5955 MHz [1] (no IR)
+	software interface modes (can always be added):
+		 * monitor
+Wiphy phy2
+	Supported interface modes:
+		 * managed
+		 * monitor
+		 * AP/VLAN
+	Band 2:
+		Frequencies:
+			* 5745 MHz [149] (disabled)
+	Supported commands:
+		 * AP
+Wiphy phy3
+	Band 3:
+		Frequencies:
+			* 58320 MHz [2] (10.0 dBm)

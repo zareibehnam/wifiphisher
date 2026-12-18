@@ -93,3 +93,18 @@ Only extract the vendor and model codes from PCI or USB aliases. The optional
 [USB](https://packages.debian.org/trixie/all/usb.ids/filelist) catalogs in
 /usr/share/misc can provide a device label. The label may describe an adapter
 family rather than a precise chip revision. Never infer a chip from a driver.
+
+## ADR 9 • Optional radio declarations
+
+The local Linux provider requests [hardware declarations](https://wireless.docs.kernel.org/en/latest/en/users/documentation/iw.html)
+once per refresh using a [fixed executable](https://packages.debian.org/trixie/amd64/iw/filelist),
+no user arguments, a C locale and a three-second timeout. There is no network
+discovery. Join Wiphy sections to sysfs by the radio link, never by order.
+Only exact entries of the supported interface modes section determine AP
+and monitor flags. A missing section gives unknown. Keep disabled frequencies
+and reported restrictions distinct. Do not infer permission to use a channel.
+
+The text format can vary across tool versions. Reject duplicate radio blocks
+and conflicting rows. A failed probe leaves base metadata intact. Use injected
+reports in tests. Run this synchronous provider outside the event loop in a
+future backend.

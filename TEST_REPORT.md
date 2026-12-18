@@ -93,3 +93,14 @@ reads, unplug and recovery. No system devices or installed catalogs were used.
 
 The baseline diff and both suite commands from P01 passed with 35 tests.
 The three P02 quality commands passed on 13 files. Git whitespace checks passed.
+
+## 2026-12-18 • Capability metadata
+
+The targeted pytest import initially failed before the new types existed.
+After implementation, the P01 inventory comparison, unittest and pytest
+passed. Both runners executed the same 44 tests. P02 Ruff, format and strict
+mypy passed on 15 files. Git whitespace checks passed.
+
+Tests inject a multi-radio report, malformed and conflicting inputs, missing
+tool, timeout, denied access and a replaced interface. The subprocess boundary
+was mocked to verify its fixed arguments and deadline.

@@ -1,11 +1,12 @@
 """Portable sysfs fixtures. Never read the host's network configuration."""
 
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from core.hardware import Diagnostic, Inventory, Status
+from core.hardware import Band, Diagnostic, Inventory, Issue, Status
 from core.hardware.linux import LinuxProvider
 
 
@@ -18,7 +19,7 @@ class LinuxTests(unittest.TestCase):
         self.ids = root / "ids"
         self.net.mkdir()
         self.ids.mkdir()
-        self.provider = LinuxProvider(self.net, self.ids)
+        self.provider = LinuxProvider(self.net, self.ids, probe=lambda: "")
         self.inventory = Inventory(self.provider)
 
     def radio(self, name: str, phy: str = "phy1") -> Path:
@@ -119,3 +120,55 @@ class LinuxTests(unittest.TestCase):
         self.assertEqual(result.diagnostic, Diagnostic.UNAVAILABLE)
         self.assertFalse(result.removed)
         self.assertEqual(self.inventory.refresh().removed, ("test0",))
+
+    def test_one_probe_matching_by_radio_not_order(self) -> None:
+        fixture = (
+            Path(__file__).resolve().parents[1] / "fixtures/hardware/capabilities.txt"
+        )
+        probe = Mock(return_value=fixture.read_text())
+        provider = LinuxProvider(self.net, self.ids, probe)
+        self.assertFalse(provider.read())
+        probe.assert_not_called()
+        self.radio("a", "phy2")
+        self.radio("b", "phy1")
+        self.radio("c", "phy1")
+        self.radio("d", "missing")
+        (self.net / "e/wireless").mkdir(parents=True)
+        a, b, c, d, e = provider.read()
+        probe.assert_called_once_with()
+        self.assertTrue(a.monitor)
+        self.assertFalse(a.ap)
+        self.assertEqual(b.bands, (Band.GHZ2, Band.GHZ5, Band.GHZ6))
+        self.assertEqual(b.channels, c.channels)
+        self.assertEqual(d.issue, Issue.RADIO_NOT_LISTED)
+        self.assertEqual(e.issue, Issue.NO_RADIO_LINK)
+
+    def test_probe_errors_retain_local_metadata(self) -> None:
+        self.radio("local")
+        for error, issue in (
+            (FileNotFoundError(), Issue.MISSING_IW),
+            (PermissionError(), Issue.PERMISSION_DENIED),
+            (subprocess.TimeoutExpired("private", 3), Issue.TIMEOUT),
+            (OSError("private"), Issue.PROBE_FAILED),
+        ):
+            with self.subTest(issue=issue):
+                provider = LinuxProvider(self.net, self.ids, Mock(side_effect=error))
+                snapshot = Inventory(provider).refresh()
+                self.assertEqual(snapshot.diagnostic, Diagnostic.OK)
+                self.assertEqual(snapshot.adapters[0].issue, issue)
+                self.assertIsNone(snapshot.adapters[0].ap)
+                self.assertEqual(snapshot.adapters[0].driver, "demo")
+                self.assertNotIn("private", repr(snapshot))
+
+    def test_device_replaced_during_capability_read(self) -> None:
+        entry = self.radio("one")
+
+        def changed() -> str:
+            entry.rename(self.net.parent / "old")
+            self.radio("one")
+            return ""
+
+        provider = LinuxProvider(self.net, self.ids, changed)
+        self.assertEqual(
+            Inventory(provider).refresh().diagnostic, Diagnostic.UNAVAILABLE
+        )

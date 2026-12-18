@@ -61,3 +61,12 @@ Added core/hardware/linux.py and tests/unit/test_linux.py. Extended
 core/hardware/__init__.py with model identifiers, operational states and
 permission diagnostics. Updated ARCHITECTURE.md and the session records.
 Tests used temporary files only. No physical acceptance was claimed.
+
+## 2026-12-18 • P03 capability metadata
+
+Confirmed 556d316 at origin. Added core/hardware/capabilities.py,
+tests/fixtures/hardware/capabilities.txt and tests/unit/test_capabilities.py.
+Updated core/hardware/{__init__,linux}.py, tests/unit/test_linux.py,
+ARCHITECTURE.md and the session records. Verified ordering, ambiguity,
+degraded operation and a disappearing device with injected reports. No live
+capability query was made. Physical acceptance remains pending.

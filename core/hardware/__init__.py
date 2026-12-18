@@ -9,6 +9,18 @@ class Band(StrEnum):
     GHZ2 = "2.4 GHz"
     GHZ5 = "5 GHz"
     GHZ6 = "6 GHz"
+    GHZ60 = "60 GHz"
+
+
+class Issue(StrEnum):
+    NO_RADIO_LINK = "no_radio_link"
+    MISSING_IW = "missing_iw"
+    PERMISSION_DENIED = "permission_denied"
+    TIMEOUT = "timeout"
+    PROBE_FAILED = "probe_failed"
+    INVALID_REPORT = "invalid_report"
+    PARTIAL = "partial_report"
+    RADIO_NOT_LISTED = "radio_not_listed"
 
 
 class Status(StrEnum):
@@ -36,6 +48,10 @@ class Channel:
 
     band: Band
     number: int
+    frequency_mhz: int | None = None
+    disabled: bool = False
+    no_ir: bool = False
+    radar: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,6 +66,12 @@ class Adapter:
     ap: bool | None = None
     monitor: bool | None = None
     model_id: str | None = None
+    modes: tuple[str, ...] = ()
+    issue: Issue | None = None
+
+    @property
+    def bands(self) -> tuple[Band, ...]:
+        return tuple(dict.fromkeys(channel.band for channel in self.channels))
 
 
 @dataclass(frozen=True, slots=True)
