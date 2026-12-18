@@ -93,7 +93,7 @@ type Policy = {
 };
 declare global {
   interface Window {
-    lab: { request<T>(op: string, o?: object): Promise<T> };
+    lab: { startLink: boolean; request<T>(op: string, o?: object): Promise<T> };
   }
 }
 const ask = window.lab.request;
@@ -120,7 +120,7 @@ const initial: Policy = {
   mode: "suspect",
 };
 function App() {
-  const [mac, setMac] = state(false);
+  const [mac, setMac] = state(window.lab.startLink);
   const [light, setLight] = state(localStorage.theme === "light");
 
   const labels =

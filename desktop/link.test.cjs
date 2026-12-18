@@ -11,13 +11,14 @@ const ok = {
   security: "WPA3",
 };
 assert.deepEqual(decode(encode(ok), 1235), ok);
+assert.deepEqual(decode(encode(ok), 1200), ok);
 assert.deepEqual(decode(encode({ time: 1234 }), 1235), { time: 1234 });
 for (const x of [
   { ssid: "invalid" },
   { rssi: 0 },
   { noise: "0" },
   { band: "other" },
-  { time: 9999 },
+  { time: 999999 },
   { channel: 0 },
   { rate: -10 },
   { security: "unknown" },

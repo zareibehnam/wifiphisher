@@ -20,7 +20,7 @@ function decode(text, now = Date.now() / 1000) {
     !data ||
     typeof data !== "object" ||
     !fields.time(data.time) ||
-    data.time > now + 5 ||
+    data.time > now + 86400 ||
     Object.entries(data).some(
       ([k, v]) => !Object.hasOwn(fields, k) || !fields[k](v),
     )

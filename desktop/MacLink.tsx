@@ -38,7 +38,7 @@ export function MacLink({
   back: () => void;
   theme: React.ReactNode;
 }) {
-  const [rows, update] = useState<Sample[]>([]),
+  const [rows, update] = useState<(Sample & { received: number })[]>([]),
     [error, setError] = useState(false),
     [now, tick] = useState(Date.now());
   useEffect(() => {
@@ -46,11 +46,15 @@ export function MacLink({
       timer: number;
     async function poll() {
       try {
-        const next = await window.lab.request<Sample>("mac-link");
+        const next = {
+          ...(await window.lab.request<Sample>("mac-link")),
+          received: Date.now(),
+        };
         if (done) return;
         setError(false);
         update((old) => {
           const prev = old.at(-1);
+          if (prev?.time === next.time) return old;
           if (
             !prev ||
             next.time < prev.time ||
@@ -59,7 +63,7 @@ export function MacLink({
             !prev.rssi
           )
             return [next];
-          if (prev.time === next.time) return old;
+
           return [...old, next].slice(-60);
         });
       } catch {
@@ -76,7 +80,7 @@ export function MacLink({
     };
   }, []);
   const last = rows.at(-1);
-  const age = last ? Math.max(0, Math.floor(now / 1000) - last.time) : 0;
+  const age = last ? Math.max(0, Math.floor((now - last.received) / 1000)) : 0;
   const status = error
     ? "Bridge unavailable"
     : !last
@@ -85,7 +89,9 @@ export function MacLink({
         ? "Stale snapshot"
         : !last.rssi
           ? "No active link"
-          : "Live";
+          : rows.length < 2
+            ? "Waiting for update"
+            : "Live";
   const cards = [
     ["Signal", last?.rssi, "dBm", Wifi],
     ["Noise", last?.noise, "dBm", Activity],
@@ -128,14 +134,16 @@ export function MacLink({
           {status}
         </em>
       </div>
-      {status !== "Live" && status !== "Connecting" && (
-        <section className="panel">
-          {status === "No active link"
-            ? "Check the Mac Wi-Fi connection."
-            : "Run Orbit-WiFi.command on your Mac to refresh this view."}{" "}
-          {last && "Values below are from the last sample."}
-        </section>
-      )}
+      {status !== "Live" &&
+        status !== "Connecting" &&
+        status !== "Waiting for update" && (
+          <section className="panel">
+            {status === "No active link"
+              ? "Check the Mac Wi-Fi connection."
+              : "Run Orbit-WiFi.command on your Mac to refresh this view."}{" "}
+            {last && "Values below are from the last sample."}
+          </section>
+        )}
       <div className="metrics">
         {cards.map(([label, value, unit, Icon]) => (
           <div key={label} className="metric panel flex">
@@ -237,7 +245,7 @@ export function MacLink({
                 ? new Date(last.time * 1000).toLocaleTimeString("en-GB")
                 : "—",
             ],
-            ["Sample age", last ? age + " s" : "—"],
+            ["Since receipt", last ? age + " s" : "—"],
           ].map(([label, value]) => (
             <article className="row" key={label}>
               <small>{label}</small>

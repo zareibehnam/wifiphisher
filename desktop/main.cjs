@@ -41,6 +41,9 @@ app.whenReady().then(async () => {
     backgroundColor: "#0c1019",
     autoHideMenuBar: true,
     webPreferences: {
+      additionalArguments: process.argv.includes("--mac-view")
+        ? ["--start-link"]
+        : [],
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
