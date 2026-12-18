@@ -563,3 +563,9 @@ observations, so they remain unchecked. There is no live network source.
 - [ ] P18.12 Create release candidate
 - [ ] P18.13 Perform final review
 - [ ] P18.14 Publish approved v2.0.0 release
+
+### P05 verification status
+
+P05.01–18 implemented for the synthetic scope in 15e9b9a and tested on
+Kali ARM64. See TEST_REPORT.md and docs/DEFENSE.md. Boxes remain open
+pending verified remote delivery under AGENTS.md.

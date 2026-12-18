@@ -6,5 +6,6 @@ branch with GitHub and repeat the [checks](CONTRIBUTING.md). Reproduce the
 
 The [P03 physical checklist](tests/hardware/README.md) is pending. P04.01 has
 no live implementation. P04.02–08 have only synthetic display evidence.
-Keep real acceptance separate. Review P04 before starting independent P05
-work using only fictional defensive fixtures.
+Keep real acceptance separate. P05 synthetic checks passed. Review
+[results](TEST_REPORT.md) and [limitations](docs/DEFENSE.md). Verify
+authorized remote delivery before closing P05.01–18.

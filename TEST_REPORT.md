@@ -186,3 +186,18 @@ run. The same 27 Python files passed Ruff, formatting and strict mypy.
 For each of csv, json and html, piped `python -S -m scripts.scanner --format
 "$fmt" --sort rssi --descending` into cmp against the corresponding sample.
 All three files matched byte for byte. The clone remained clean.
+
+## Phase 5 • Kali ARM64 and macOS
+
+At 15e9b9a on Kali Linux aarch64 with Python 3.14.7, ran
+python -S -W error -m unittest discover -s tests/unit and the baseline,
+pytest, Ruff, formatting, strict mypy and whitespace commands in CONTRIBUTING.md.
+91 tests passed in both runners, including 12 new tests. pytest additionally
+reported 25 subtests. All checks passed on 30 Python sources. The same checks
+passed locally during implementation. The first test run before implementation
+failed as expected on the missing module. Corrected lint findings before rerun.
+
+scripts.defense with --benign yielded scores 0,0. Default yielded 40,0,100,25.
+With --mute 1:deauth_burst only unit 3 alerted. Tests cover malformed inputs,
+the 4096 record limit and bounded history. Only synthetic USER0 data was used.
+No physical performance or detection accuracy is implied.

@@ -111,3 +111,9 @@ clone. Updated TODO.md, NEXT_STEPS.md, TEST_REPORT.md, CHANGELOG.md and this
 log. Closed the independently verified P04.09–26 tasks. P04.01–08 remain
 open under the original real-observation acceptance criteria. No physical
 P03 check changed and no P05 work was started.
+
+## P05 • Offline defensive review
+
+15e9b9a adds core/defense.py, scripts/defense.py, tests/unit/test_defense.py,
+docs/DEFENSE.md and README/architecture guidance. See TEST_REPORT.md for
+the Kali run. No live input or external publication. Remote delivery pending.

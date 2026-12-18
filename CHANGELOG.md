@@ -22,3 +22,7 @@
 * Verified byte-identical synthetic HTML, JSON and CSV exports from a full clean clone.
 
 Earlier history remains in [CHANGELOG](CHANGELOG).
+
+## P05 • Offline security review
+
+Added synthetic inventory comparisons, scoped suppressions, risk explanations, bounded event history and a restricted PCAP metadata viewer.
