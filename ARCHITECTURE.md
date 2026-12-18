@@ -108,3 +108,12 @@ The text format can vary across tool versions. Reject duplicate radio blocks
 and conflicting rows. A failed probe leaves base metadata intact. Use injected
 reports in tests. Run this synchronous provider outside the event loop in a
 future backend.
+
+## ADR 10 • Hardware presentation
+
+The phase 3 viewer is a standalone diagnostic command. The default source
+is synthetic. The local Linux source requires an explicit option and cannot
+be combined with synthetic scenarios. Keep observation history in memory.
+Emit structured attributes separately from human-readable text. Escape
+terminal controls in text and encode JSON with the standard library.
+The report and domain types can be reused by future API and desktop clients.

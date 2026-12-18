@@ -72,3 +72,19 @@ class CapabilitiesTests(unittest.TestCase):
         ):
             probe_local()
         self.assertNotIn("private", str(exc.exception))
+
+    def test_bad_mode_line_prevents_negative_claims(self) -> None:
+        radio = parse(
+            "Wiphy sample\nSupported interface modes:\n * managed\n * AP???\nFrequencies:\n * 2412 MHz [1]"
+        )["sample"]
+        self.assertIsNone(radio.ap)
+        self.assertIsNone(radio.monitor)
+        self.assertEqual(len(radio.channels), 1)
+        self.assertEqual(radio.issue, Issue.PARTIAL)
+
+    def test_conflicting_frequency_fails_closed(self) -> None:
+        radio = parse(
+            "Wiphy sample\nFrequencies:\n * 2412 MHz [1]\n * 2412 MHz [1] (disabled)"
+        )["sample"]
+        self.assertFalse(radio.channels)
+        self.assertEqual(radio.issue, Issue.INVALID_REPORT)

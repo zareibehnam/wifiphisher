@@ -70,3 +70,13 @@ Updated core/hardware/{__init__,linux}.py, tests/unit/test_linux.py,
 ARCHITECTURE.md and the session records. Verified ordering, ambiguity,
 degraded operation and a disappearing device with injected reports. No live
 capability query was made. Physical acceptance remains pending.
+
+## 2026-12-18 • P03 diagnostic viewer
+
+Confirmed 268937f at origin. Added core/hardware/diagnostics.py, scripts/hardware.py,
+docs/HARDWARE.md and tests/unit/test_diagnostics.py. Updated hardware types,
+capability parsing, scripts/demo.py, the physical checklist, unit tests
+(test_capabilities, test_linux, test_plan), README.md, ARCHITECTURE.md and
+session records. An integration test covers the command through synthetic
+Linux files and injected radio data. A malformed mode list now yields unknown
+flags. No physical test or desktop UI result is implied.

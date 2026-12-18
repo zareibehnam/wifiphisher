@@ -1,5 +1,8 @@
 """Portable sysfs fixtures. Never read the host's network configuration."""
 
+import contextlib
+import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -8,6 +11,7 @@ from unittest.mock import Mock, patch
 
 from core.hardware import Band, Diagnostic, Inventory, Issue, Status
 from core.hardware.linux import LinuxProvider
+from scripts.hardware import main
 
 
 class LinuxTests(unittest.TestCase):
@@ -172,3 +176,40 @@ class LinuxTests(unittest.TestCase):
         self.assertEqual(
             Inventory(provider).refresh().diagnostic, Diagnostic.UNAVAILABLE
         )
+
+    def test_sysfs_through_command_with_recovery(self) -> None:
+        fixture = (
+            Path(__file__).resolve().parents[1] / "fixtures/hardware/capabilities.txt"
+        )
+        probe = Mock(
+            side_effect=[fixture.read_text(), FileNotFoundError(), fixture.read_text()]
+        )
+        provider = LinuxProvider(self.net, self.ids, probe)
+        first = self.radio("first", "phy1")
+        self.radio("second", "phy2")
+        (first / "device/modalias").write_text("usb:vABC0pDE12d0100")
+        (first / "device/serial").write_text("private")
+        (self.ids / "usb.ids").write_text("abc0  Example\n\tde12  Fictional chip\n")
+        out = io.StringIO()
+        with (
+            patch("scripts.hardware.sys.platform", "linux"),
+            patch("scripts.hardware.LinuxProvider", return_value=provider),
+            patch("scripts.hardware.time.sleep"),
+            patch("subprocess.run", side_effect=AssertionError),
+            patch("socket.socket", side_effect=AssertionError),
+            contextlib.redirect_stdout(out),
+        ):
+            self.assertEqual(main(["--local", "--samples", "3", "--json"]), 0)
+        lines = out.getvalue().splitlines()
+        self.assertEqual(lines[0], lines[2])
+        self.assertNotIn("private", out.getvalue())
+        a, b = json.loads(lines[0])["adapters"]
+        self.assertEqual(a["chipset"], "Fictional chip")
+        self.assertEqual(a["bands"], ["2.4 GHz", "5 GHz", "6 GHz"])
+        self.assertTrue(a["ap"])
+        self.assertTrue(b["monitor"])
+        self.assertIn("all_channels_disabled", b["findings"])
+        failed = json.loads(lines[1])
+        self.assertFalse(failed["removed"])
+        self.assertEqual(failed["adapters"][0]["issue"], "missing_iw")
+        self.assertIsNone(failed["adapters"][0]["monitor"])

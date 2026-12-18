@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class PlanTests(unittest.TestCase):
     def test_local_links(self) -> None:
-        names = "AGENTS TODO PROGRESS NEXT_STEPS ARCHITECTURE CHANGELOG TEST_REPORT CONTRIBUTING SECURITY README docs/AUDIT"
+        names = "AGENTS TODO PROGRESS NEXT_STEPS ARCHITECTURE CHANGELOG TEST_REPORT CONTRIBUTING SECURITY README docs/AUDIT docs/HARDWARE tests/hardware/README"
         for name in names.split():
             path = ROOT / f"{name}.md"
             body = path.read_text(encoding="utf-8")

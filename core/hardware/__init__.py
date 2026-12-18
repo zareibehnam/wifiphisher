@@ -34,6 +34,7 @@ class Status(StrEnum):
 
 
 class Diagnostic(StrEnum):
+    UNSUPPORTED_PLATFORM = "unsupported_platform"
     OK = "ok"
     EMPTY = "empty"
     MISSING_DEPENDENCY = "missing_dependency"

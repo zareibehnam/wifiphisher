@@ -73,6 +73,7 @@ def _radio(block: str) -> Radio:
     modes: dict[str, None] = {}
     channels: dict[int, Channel] = {}
     section = ""
+    modes_malformed = False
     partial = False
     for raw in block.splitlines():
         line = raw.strip()
@@ -84,7 +85,7 @@ def _radio(block: str) -> Radio:
                 if re.fullmatch(r"[a-zA-Z0-9 /_-]{1,48}", value):
                     modes[value] = None
                 else:
-                    partial = True
+                    modes_malformed = True
             elif section == "Frequencies:":
                 channel = _channel(value)
                 if channel is None or channel.frequency_mhz is None:
@@ -95,6 +96,9 @@ def _radio(block: str) -> Radio:
                         return Radio(issue=Issue.INVALID_REPORT)
         elif line and not line.startswith("DFS "):
             section = ""
+    if modes_malformed:
+        # An incomplete mode list cannot establish lack of support.
+        modes.clear()
     return Radio(
         tuple(modes),
         tuple(channels[k] for k in sorted(channels)),

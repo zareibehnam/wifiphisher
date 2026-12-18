@@ -82,7 +82,15 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 ## Phase 3 — Wireless Hardware Manager
 
-Linux metadata and capability parsing cover P03.01–09. Physical verification remains pending.
+[Software coverage](docs/HARDWARE.md) is tracked separately from device acceptance.
+The following checkboxes require [Kali evidence](tests/hardware/README.md).
+
+| Tasks | Software under test | Physical result |
+| --- | --- | --- |
+| P03.01–03, P03.07 | Linux interface markers, driver, bus model and operational state | Pending |
+| P03.04–06, P03.08–09 | Radio matching, mode flags, band and channel display | Pending |
+| P03.10–11 | Compatibility findings and optional tool diagnostics | Pending |
+| P03.12–14 | Snapshot comparison, recovery, text and JSON reports | Pending |
 
 **Acceptance** — Use fixtures covering multiple radios and unknown fields. Verify every displayed field with a physical adapter on Kali.
 

@@ -104,3 +104,35 @@ mypy passed on 15 files. Git whitespace checks passed.
 Tests inject a multi-radio report, malformed and conflicting inputs, missing
 tool, timeout, denied access and a replaced interface. The subprocess boundary
 was mocked to verify its fixed arguments and deadline.
+
+## 2026-12-18 • P03 diagnostic viewer and software review
+
+Darwin arm64, CPython 3.14.2. The diagnostic module initially failed import
+before implementation. An additional regression reproduced a false negative
+for malformed mode entries. Discarding the invalid mode list preserved valid
+channels and returned unknown instead. The regression and full rerun passed.
+
+| Check | Result |
+| --- | --- |
+| `python -S -W error -m unittest discover -s tests/unit` | 57 passed without site packages |
+| `python -m unittest discover -s tests/unit` | Same 57 passed |
+| `python -m pytest -q tests/unit` | Same 57 passed, 14 parameter subtests |
+| `python -m scripts.baseline \| diff -u docs/baseline.json -` | Matched |
+| `ruff check core scripts tests/unit` | Passed |
+| `ruff format --check core scripts tests/unit` | 18 files passed |
+| `mypy --strict --explicit-package-bases core scripts tests/unit` | 18 files passed |
+| `git diff --check` and `git diff --cached --check` | Passed |
+| `python -S -m scripts.hardware` | Fictional Luna and Nova displayed |
+| `python -S -m scripts.hardware --scenario reconnect --json` | Three lines. Nova removed once and first snapshot restored |
+| `python -S -m scripts.hardware --scenario missing-iw` | Metadata retained with unknown mode flags |
+| `python -S -m scripts.hardware --scenario empty --json` | Empty synthetic inventory |
+
+The command integration test uses temporary sysfs and catalog trees plus
+an injected three-sample probe with an intervening failure. It rejects socket
+construction and subprocess.run calls during this test. Text output handles
+control characters, restricted channels and diagnostic messages. JSON retains
+null flags, per-interface issues and explicitly labeled sources.
+
+P03.01–14 have software coverage only. No live Linux sysfs, real iw invocation,
+Kali boot, physical adapter, radio behavior, GUI or hosted CI was tested.
+The [physical checklist](tests/hardware/README.md) remains pending.

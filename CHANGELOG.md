@@ -9,9 +9,9 @@
 * Defined typed service contracts, offline settings, health checks and fixed event codes.
 * Added service rollback, background jobs and graceful shutdown with cancellation.
 * Added a mock inventory, offline JSON demonstration and physical checklist.
-
 * Verified offline checks in a fresh clone and recorded the P03 handoff.
-
 * Added a read-only Linux interface provider and synthetic filesystem tests.
 * Matched radio capabilities and restricted frequencies to local interfaces.
+* Added hardware diagnostics, text and JSON views, and offline recovery scenarios.
+
 Earlier history remains in [CHANGELOG](CHANGELOG).

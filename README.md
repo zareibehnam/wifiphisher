@@ -20,10 +20,11 @@ checkout for review. Do not run them to install or test v2.
 
 ## Try the hardware inventory with fictional data
 
-Run `python3 -S -m scripts.demo` to print a JSON snapshot of two mock
-adapters. The output is marked synthetic. A null flag means unknown.
-There is no device access in this demo. Physical validation uses a separate
-[checklist](tests/hardware/README.md).
+Run `python3 -S -m scripts.hardware` for a synthetic, read-only view of
+two adapters. Try `--scenario reconnect --json` to replay removal and recovery.
+The [hardware guide](docs/HARDWARE.md) covers the optional local Linux
+provider and diagnostic codes. [Physical checks](tests/hardware/README.md)
+are still pending.
 
 ## Development guide
 
