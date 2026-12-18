@@ -67,10 +67,12 @@ app.whenReady().then(async () => {
   });
   w.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   w.webContents.on("will-navigate", (e) => e.preventDefault());
+  const assessment = require("./assessment.cjs");
+  const live = assessment.monitor();
   let capture;
   ipcMain.handle("lab", async (e, op, o = {}) => {
     if (test) checks.ipc++;
-    if (verifyLive && op !== "mac-link") {
+    if (verifyLive && !["mac-link", "mac-export", "mac-clear"].includes(op)) {
       checks.unexpected = op;
       throw Error("Non-link request during live startup");
     }
@@ -82,7 +84,12 @@ app.whenReady().then(async () => {
       throw Error();
     if (["card-open", "card-save", "graph-open", "graph-save"].includes(op))
       return require("./template-files.cjs").exchange(w, dialog, op, o);
-    if (op === "mac-link") return require("./link.cjs").readLink();
+    if (op === "mac-link") return live.poll();
+    if (op === "mac-clear") {
+      live.clear();
+      return;
+    }
+    if (op === "mac-export") return assessment.save(w, dialog, live, o.format);
     if (op === "simulate") {
       if (
         !["combined", "recovery", "lookalike", "portal"].includes(o.mode) ||

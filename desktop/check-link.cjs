@@ -14,13 +14,13 @@ module.exports = async (w) => {
     el("#use-mac").click();
     await wait(() => el("#link-state")?.textContent === "Live");
     await wait(() => parseInt(el("#sample-count").textContent) >= 3);
-    const value = await window.lab.request("mac-link");
+    const value = (await window.lab.request("mac-link")).rows.at(-1);
     await wait(() =>
       [value.rssi, value.channel, value.noise, value.rate]
         .filter((x) => x != null)
         .every((x) => el("main").innerText.includes(String(x))),
     );
-    if (el("aside") || el(".warn") || !value.rssi)
+    if (el("aside") || el("#link-state.warn") || !value.rssi)
       throw Error("unexpected simulation data");
     return value;
   });

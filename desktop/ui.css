@@ -471,3 +471,26 @@ header {
     padding-top: 8px;
   }
 }
+.mac .assessment {
+  padding: 15px 20px;
+}
+.mac .assessment summary {
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+.link-finding {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.link-finding p {
+  font-size: 13px;
+  margin: 2px 0;
+}
+.mac .assessment [role="status"]:not(:empty) {
+  padding: 6px;
+  color: var(--accent);
+}

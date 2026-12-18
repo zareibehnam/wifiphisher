@@ -1,3 +1,4 @@
+import { Assessment, type Report } from "./LinkAssessment";
 import { useEffect, useState } from "react";
 import { Orbit, Wifi, Activity, Gauge, Radio } from "lucide-react";
 type Sample = {
@@ -39,6 +40,7 @@ export function MacLink({
   theme: React.ReactNode;
 }) {
   const [rows, update] = useState<(Sample & { received: number })[]>([]),
+    [report, review] = useState<Report | null>(null),
     [error, setError] = useState(false),
     [now, tick] = useState(Date.now());
   useEffect(() => {
@@ -46,26 +48,14 @@ export function MacLink({
       timer: number;
     async function poll() {
       try {
-        const next = {
-          ...(await window.lab.request<Sample>("mac-link")),
-          received: Date.now(),
-        };
+        const result = await window.lab.request<{
+          rows: (Sample & { received: number })[];
+          report: Report | null;
+        }>("mac-link");
         if (done) return;
         setError(false);
-        update((old) => {
-          const prev = old.at(-1);
-          if (prev?.time === next.time) return old;
-          if (
-            !prev ||
-            next.time < prev.time ||
-            next.time - prev.time > 15 ||
-            !next.rssi ||
-            !prev.rssi
-          )
-            return [next];
-
-          return [...old, next].slice(-60);
-        });
+        update(result.rows);
+        review(result.report);
       } catch {
         if (!done) setError(true);
       }
@@ -76,6 +66,7 @@ export function MacLink({
     return () => {
       done = true;
       clearTimeout(timer);
+      void window.lab.request("mac-clear").catch(() => {});
       clearInterval(clock);
     };
   }, []);
@@ -85,7 +76,7 @@ export function MacLink({
     ? "Bridge unavailable"
     : !last
       ? "Connecting"
-      : age > 15
+      : last && (now - last.received > 15000 || now < last.received - 1500)
         ? "Stale snapshot"
         : !last.rssi
           ? "No active link"
@@ -124,7 +115,7 @@ export function MacLink({
       <div className="row">
         <div>
           <h2>Mac Wi-Fi · Current connection</h2>
-          <small>CoreWLAN / VMware Tools · Read only</small>
+          <small>CoreWLAN / VMware Tools · Read only · Last 60 samples</small>
         </div>
         <em
           id="link-state"
@@ -159,6 +150,7 @@ export function MacLink({
           </div>
         ))}
       </div>
+      {status === "Live" && report && <Assessment report={report} />}
       <div className="split">
         <section className="panel chart">
           <div className="row">
