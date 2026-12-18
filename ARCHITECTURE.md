@@ -204,3 +204,20 @@ schema. They cannot detect every possible secret in ordinary prose.
 Only the native dialog selects paths. Reads require a regular JSON file
 and a bounded UTF-8 read up to 16384 bytes. Writes create new files only.
 The editor operates independently of Mac telemetry and all legacy assets.
+
+## Phase 9 • Offline workflow graphs
+
+Builder uses native controls and automatically arranges nodes by distance
+from the entry point. The renderer and main process share workflow.ts.
+Format v1 fixes the event, lesson, condition and feedback indices. Preserve
+their order when extending this schema. Accept 1–16 distinct nodes, an
+integer seed from 0 to 999999, and only the expected output count per type.
+Reject missing targets, duplicate branches, unreachable nodes and cycles.
+Only feedback can have zero outputs, so every structural path must end there.
+
+The seeded combined scenario runs with three fictional clients. Event nodes
+select the first matching frame. The initial frame is the baseline. A safe
+choice condition is false before a decision. A structurally valid branch
+may not execute for a given snapshot. Answers are transient route indices.
+Saved graphs contain only the definition and optional static v1 cards.
+The maximum scenario file size is 256 KiB. No network or telemetry inputs.

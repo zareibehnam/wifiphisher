@@ -127,3 +127,5 @@ Added the English Mac Wi-Fi view, Swift helper and fixed Fusion IPC in bd7e79e. 
 P07 adds desktop/Awareness.tsx, lessons.ts, awareness.css and check-awareness.cjs. Verified branch and session privacy checks on Kali ARM64 at dab754b. See TEST_REPORT.md.
 
 P08 adds desktop/Designer.tsx, designer.css, template.ts, template-files.cjs, examples and tests. See TEST_REPORT.md for Kali evidence.
+
+P09 implemented in e92b013 with keyboard test, feedback and navigation refinements through 1803779. See desktop/Builder.tsx, desktop/workflow.ts, the two example scenarios and TEST_REPORT.md.

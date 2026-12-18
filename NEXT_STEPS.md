@@ -19,3 +19,5 @@ For a Mac link retest, follow README.md and run the Electron lab test with --che
 P07 local acceptance passed. Verify authorized remote delivery before closing P07. Review the P08 offline design scope independently.
 
 P08 local checks passed. Verify authorized remote delivery before closing items and review P09 separately.
+
+Review graph evidence and the independent P10 API scope before new backend work.

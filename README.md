@@ -92,3 +92,23 @@ Import the examples from desktop/examples. Use Export JSON with a new
 filename before leaving the page. Drafts are temporary. Keep the teaching
 text fictional and free of private information. The card is a static local
 lesson, with no learner inputs. The file format does not support web pages.
+
+## Scenario Builder
+
+Open Simulation in the header and Builder in the sidebar. Select Preview to
+try the guest network example. For a new graph use New, select Feedback and
+press Add. Select the decision again and add a second feedback node. Use
+Tab and Enter or the mouse. Each new node fills the first unassigned output
+of the selected node. Use the right panel to change connections, choose
+the entry node or attach a Designer JSON card to a feedback node.
+
+Event nodes select a snapshot from the fictional combined simulation.
+Decision nodes use the first choice from an awareness lesson. Conditions
+read the latest snapshot or the last decision. Preview runs until a decision
+or final feedback. After reaching feedback, use Back to editor and Replay
+to repeat the same route. Changing the graph or leaving clears this memory.
+
+Export to a new JSON file before leaving. Import reads the graph, not the
+participant's previous selections. The example files are
+[Guest network](desktop/examples/guest.scenario.json) and
+[Connection recovery](desktop/examples/recovery.scenario.json).

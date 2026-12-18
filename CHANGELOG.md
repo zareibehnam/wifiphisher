@@ -36,3 +36,5 @@ Added an optional read-only Mac link chart, a simulation switch and stale data i
 Added twelve branching awareness lessons, phone and desktop previews, decision feedback and temporary session totals.
 
 Added the English Designer with multilingual teaching cards, responsive previews and local v1 JSON files.
+
+Added Builder for offline decision graphs, conditions, simulation events, attached training cards, validation, JSON files and replay.

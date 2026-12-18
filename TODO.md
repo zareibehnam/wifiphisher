@@ -579,3 +579,5 @@ Mac link display verified independently of P03/P04 hardware acceptance. Real sca
 P07.01–20 implemented and tested locally at dab754b. Checkboxes pending verified remote delivery per AGENTS.md.
 
 P08.01–20 implemented for static lesson cards and tested on Kali at 3b68656. Pending verified remote delivery before checkbox closure.
+
+P09.01–13 tested locally and on Kali through 1803779. See TEST_REPORT.md for acceptance evidence.

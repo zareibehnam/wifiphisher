@@ -257,3 +257,26 @@ baseline, Ruff, formatting and strict mypy on 33 sources passed. Expected
 negative cases logged errors. A D-Bus warning did not prevent launch.
 Confirmed Designer in a separate XFCE window. No radio or host link test
 was required.
+
+## Phase 9 • Kali ARM64
+
+At 1803779 built on macOS with npm run build. Ran npm run test:graphs
+and npm run test:cards locally, then the same Node suites via Electron on
+Kali. Confirmed v1 round trips, conditional routes, embedded cards,
+replay and rejection of cycles, dangling references and unknown versions.
+The first keyboard test sent only key-down and key-up. The resulting graph
+had an unassigned output and correctly blocked preview. Added the character
+event and assertions for node creation and selection.
+
+Under Xvfb, Electron --lab-test built a graph by keyboard and pointer,
+verified safe and risky endings, attached a real sample card, tested
+preview, export/import, replay and invalid import. The seven-node recovery
+example followed the simulated disconnect branch to reconnection and
+feedback. File pickers were stubbed. File operations used local JSON.
+No new renderer resource requests occurred during the Builder test.
+Negative IPC, invalid import and PCAP tests logged expected errors.
+
+All 15 views passed, including 96 awareness paths. Both Python runners
+passed 94 tests, pytest reported 25 subtests. Baseline, Ruff, formatting
+and strict mypy passed on 33 Python files. Verified the Builder XFCE window
+separately. No real network interaction was used in the scenario.
