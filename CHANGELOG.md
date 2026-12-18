@@ -10,4 +10,6 @@
 * Added service rollback, background jobs and graceful shutdown with cancellation.
 * Added a mock inventory, offline JSON demonstration and physical checklist.
 
+* Verified offline checks in a fresh clone and recorded the P03 handoff.
+
 Earlier history remains in [CHANGELOG](CHANGELOG).

@@ -71,3 +71,14 @@ passed on 11 files. Mock coverage includes multi-band channels, unknown flags,
 empty inventory, adapter removal, duplicate names, unavailable providers,
 missing dependencies and recovery. All [physical cases](tests/hardware/README.md)
 remain pending.
+
+## 2026-12-18 • Clean checkout of ee58afb
+
+Cloned the verified repository into a fresh directory using
+`git clone --no-local --branch v2-development <local-repository> <empty-directory>`.
+From the new checkout, `python -S -W error -m unittest discover -s tests/unit`
+passed all 28 tests without site packages. `python -S -m scripts.demo` exited
+successfully. Repeated the documented baseline comparison, unittest, pytest,
+Ruff, mypy and Git whitespace checks. The snapshot matched, both runners
+passed 28 tests, all 11 Python files passed quality checks and the working
+tree was clean. This check used the same macOS host.

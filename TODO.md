@@ -104,9 +104,9 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 **Acceptance** — Run without privileges or hardware. Supply a separate dated checklist for real devices.
 
-- [ ] P03.15 Provide mock hardware providers
-- [ ] P03.16 Add hardware-independent tests
-- [ ] P03.17 Prepare physical hardware test checklist
+- [x] P03.15 Provide mock hardware providers
+- [x] P03.16 Add hardware-independent tests
+- [x] P03.17 Prepare physical hardware test checklist
 
 ## Phase 4 — Network Scanner and Analysis
 
