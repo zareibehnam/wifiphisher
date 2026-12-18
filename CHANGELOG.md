@@ -40,3 +40,5 @@ Added the English Designer with multilingual teaching cards, responsive previews
 Added Builder for offline decision graphs, conditions, simulation events, attached training cards, validation, JSON files and replay.
 
 Default to current Mac Wi-Fi metrics and release temporary lab state when leaving Simulation.
+
+Added live current-link assessment, mode change history, signal checks and local HTML, CSV and JSON reports.

@@ -223,3 +223,21 @@ Saved graphs contain only the definition and optional static v1 cards.
 The maximum scenario file size is 256 KiB. No network or telemetry inputs.
 
 The default view mounts only MacLink. LabSession initializes fixtures on explicit selection and unmounts on return to live metrics. The dedicated --verify-live run rejects all IPC except mac-link.
+
+## Read-only assessment
+
+Electron main maintains a per-window buffer of at most 60 validated
+measurements from CoreWLAN over the guest variable. A gap above 15 seconds,
+a loss of link, an invalid read or a switch to Simulation ends the window.
+The display requires advancing host timestamps and checks freshness against
+guest receipt time. The assessment makes no assertion about network identity.
+It compares only consecutive known band, channel and security readings.
+The -75 dBm and 15 dB thresholds are display heuristics requiring three
+successive weak readings. Missing readings do not trigger weak-signal rules.
+Security mode guidance follows [Apple router recommendations](https://support.apple.com/en-us/102766).
+Cipher, PMF, router software and nearby network details are unavailable.
+
+The export IPC accepts a format only. Electron freezes its own readings
+before showing the file dialog. Reports exclude identifiers, history of
+training answers, internal receipt times and raw frames. HTML is static.
+Save creates a new user-only file. No database or background upload is used.

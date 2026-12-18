@@ -120,3 +120,17 @@ Mac with the VM powered on. The live view only reads current-link metrics.
 If fresh samples stop, the status changes without loading sample networks.
 Select Simulation explicitly to start a separate temporary session. Switching
 back discards that session, including unsaved edits. Export drafts first.
+
+## Current-link assessment through phase 9
+
+Start the Kali VM and run Orbit-WiFi.command on the Mac. Open Orbit in
+Kali and wait for Live. Connection assessment displays recent signal range,
+mean RSSI, reported security mode, changes and local recommendations. Expand
+the changes row for the checks and limitations. The last 60 distinct samples
+are kept in memory. Save report creates a new local HTML review, JSON with
+all fields, or CSV measurements. Choose a new filename for each export.
+
+A single connection cannot establish the identity of nearby access points.
+No nearby network or client discovery is performed. When the sender stops,
+the last graph remains visible but the assessment and export expire. The
+Mac sender is separate from the Kali app. Stop it with Control-C.

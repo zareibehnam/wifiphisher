@@ -288,3 +288,22 @@ under Xvfb received three distinct current-link samples. The test rejected
 any IPC except mac-link and checked that the lab shell was absent.
 Confirmed Live in a separate XFCE window with five samples. No nearby
 network inventory or other physical hardware acceptance was performed.
+
+## Current-link assessment checkpoint
+
+At 18761d1, npm run build on macOS and node link.test.cjs and
+node assessment.test.cjs passed. Repeated the Node tests on Kali ARM64
+using ELECTRON_RUN_AS_NODE. Python pytest passed 94 tests and 25 subtests.
+Ruff checks, formatting and strict mypy passed on 33 sources.
+
+The local hardware provider returned diagnostic empty, matching the absence
+of a guest wireless interface. Xvfb --verify-live captured seven distinct
+current-link readings, checked the displayed mean against the JSON, verified
+CSV rows and static HTML and rejected non-link IPC. This test substituted
+the destination picker. Separately, a real GTK Save dialog in a dedicated
+Kali graphical session created an HTML report checked for the CoreWLAN
+source label. Initial dialog targeting failed until the visible window size
+and GTK control positions were verified. D-Bus portal warnings were present.
+The XFCE view was inspected separately. No identifying data or real reports
+are committed. This run does not verify physical adapter behavior, nearby
+discovery or live attack detection.
