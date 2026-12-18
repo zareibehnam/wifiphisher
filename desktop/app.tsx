@@ -231,6 +231,12 @@ function App() {
   }
   useEffect(load, []);
   useEffect(() => {
+    if (!mac)
+      document
+        .querySelector('aside [aria-current="page"]')
+        ?.scrollIntoView({ block: "nearest" });
+  }, [page, mac]);
+  useEffect(() => {
     document.body.classList.toggle("light", light);
     localStorage.theme = light ? "light" : "dark";
   }, [light]);

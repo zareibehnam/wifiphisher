@@ -448,3 +448,26 @@ summary {
 header {
   flex-wrap: wrap;
 }
+@media (max-height: 760px) {
+  aside {
+    gap: 2px;
+    padding-block: 10px;
+  }
+  aside button {
+    min-height: 32px;
+    padding-block: 4px;
+  }
+  aside button:nth-of-type(6),
+  aside button:nth-of-type(9) {
+    margin-top: 5px;
+  }
+  aside button:nth-of-type(11) {
+    margin-bottom: 0;
+  }
+  .brand {
+    margin-bottom: 12px;
+  }
+  footer {
+    padding-top: 8px;
+  }
+}
