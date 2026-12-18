@@ -1,0 +1,49 @@
+# Architecture decisions • 2026-12-18
+
+Target 2.0.0 on Kali Linux. Only completed items in [TODO.md](TODO.md)
+describe available functionality.
+
+## ADR 1 • Separate the v2 runtime
+
+The [audit](docs/AUDIT.md) found import side effects and unsafe host-wide
+cleanup. Keep the legacy tree in place for review. New Python services live
+in core/ and depend on typed contracts. Construct adapters at the application
+boundary. Core must work without the CLI, networking libraries, root, database
+or desktop. Avoid package auto-discovery in the v2 build.
+
+## ADR 2 • Local process ownership
+
+Planned data path from the renderer to storage
+
+```text
+frontend/ React + TypeScript
+  -> desktop/preload (typed IPC allowlist)
+  -> desktop/main (Electron owner of backend lifetime)
+  -> backend/ local FastAPI + Pydantic, WebSocket events
+  -> core/ services -> injected repositories or read-only providers
+  -> backend/database/ SQLite, SQLAlchemy + Alembic
+```
+
+Prefer a user-private socket and per-launch authorization held by main.
+Reject unauthorized HTTP and WebSocket sessions before dispatch. Renderer
+has context isolation, sandboxing and no Node integration. Main checks health,
+closes streams and stops only the child it owns. The backend owns startup,
+task cancellation and reverse cleanup. Do not expose a LAN listener.
+
+## ADR 3 • Data boundaries
+
+Keep simulation separate from hardware. Inject a virtual clock and fictional
+objects. Templates and scenarios are validated, versioned data with no arbitrary
+HTML, scripts or external targets. Store choice IDs and aggregated feedback only.
+Use sanitized metadata for offline analysis. Inventory, event history and reports
+need retention controls, explicitly scoped exports and safe handling of untrusted
+labels. Plugins start with no permissions. Isolate faults and deny access to
+credentials, raw device control and inherited modules.
+
+## ADR 4 • Proposed clients and packaging
+
+Vite, React, Tailwind, shadcn/ui, Lucide, Zustand and Recharts are candidates.
+Evaluate React Flow for workflows and Monaco only if structured editing needs it.
+Test RTL Persian, English and German with Vitest and Playwright. Use pytest for
+Python checks. Verify licenses, offline behavior, package contents and a clean
+Kali install before adopting electron-builder and Debian distribution.
