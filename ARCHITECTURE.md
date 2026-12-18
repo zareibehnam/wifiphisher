@@ -117,3 +117,17 @@ be combined with synthetic scenarios. Keep observation history in memory.
 Emit structured attributes separately from human-readable text. Escape
 terminal controls in text and encode JSON with the standard library.
 The report and domain types can be reused by future API and desktop clients.
+
+## ADR 11 • Synthetic observations only
+
+Phase 4 uses a fixed, fictional timeline. No hardware provider, network
+library, external file, packet input or legacy scanner is connected.
+Only the shared Band enum is reused from the v2 inventory. BSSIDs use a
+locally administered fixture prefix. Time is relative to frame zero.
+A query selects the final frame in an inclusive range. Earlier history is
+joined by synthetic BSSID to preserve duplicate names and missing readings.
+
+RF quality is a clamped visual scale from the [audit](docs/AUDIT.md).
+Channel busy time is an independent fixture series per center frequency.
+Only selected rows contribute to network counts. A filter cannot change
+the channel's simulated busy percentage. No measure describes real traffic.

@@ -120,6 +120,8 @@ The following checkboxes require [Kali evidence](tests/hardware/README.md).
 
 ## Phase 4 — Network Scanner and Analysis
 
+Synthetic work is independent of P03 hardware acceptance. P04.01 is deferred. P04.02–08 retain a separate real-observation requirement. No live network source is connected.
+
 **Acceptance** — Compare fields with authorized passive read-only observations and synthetic fixtures. Do not initiate traffic.
 
 - [ ] P04.01 Implement authorized passive network discovery

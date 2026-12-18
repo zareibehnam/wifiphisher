@@ -14,4 +14,6 @@
 * Matched radio capabilities and restricted frequencies to local interfaces.
 * Added hardware diagnostics, text and JSON views, and offline recovery scenarios.
 
+* Added an offline timeline, profile checks and filtered signal histories.
+
 Earlier history remains in [CHANGELOG](CHANGELOG).

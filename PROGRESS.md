@@ -80,3 +80,10 @@ capability parsing, scripts/demo.py, the physical checklist, unit tests
 session records. An integration test covers the command through synthetic
 Linux files and injected radio data. A malformed mode list now yields unknown
 flags. No physical test or desktop UI result is implied.
+
+## 2026-12-18 • P04 synthetic timeline
+
+Verified d11f711 at origin and reran the P03 checks before advancing. Physical
+P03 cases remain open. Added core/scanner/{__init__,selection}.py and
+tests/unit/test_{scanner,selection}.py. Updated ARCHITECTURE.md and session
+records. Ten fictional entries span eight frames. Evidence in TEST_REPORT.md.

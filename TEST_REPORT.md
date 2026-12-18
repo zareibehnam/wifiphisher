@@ -136,3 +136,16 @@ null flags, per-interface issues and explicitly labeled sources.
 P03.01–14 have software coverage only. No live Linux sysfs, real iw invocation,
 Kali boot, physical adapter, radio behavior, GUI or hosted CI was tested.
 The [physical checklist](tests/hardware/README.md) remains pending.
+
+## 2026-12-18 • P04 synthetic observations and selection
+
+Resumed on Darwin arm64, CPython 3.14.2. The P01 baseline comparison,
+both runners and P02 quality commands passed first with 57 tests on 18
+files. The two targeted modules initially failed import before implementation.
+Ruff fixed import order. Both suites then passed 69 tests including 14 pytest
+subtests. Ruff, format and strict mypy passed on 22 files.
+
+Checks cover repeatability without sockets or subprocesses, signal clamping,
+unsupported metadata, WPA2, WPA3, PMF, generation mapping, Unicode search,
+duplicate names, stable sorting, limits, missing signal, time selection,
+frequency counts and channel load. No live observations were made.
