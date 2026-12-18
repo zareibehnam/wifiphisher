@@ -1,0 +1,123 @@
+.flow-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(254px, 29%);
+  gap: 16px;
+  margin-top: 18px;
+}
+.flow-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+}
+.graph-scroll {
+  background: radial-gradient(var(--line) 1px, transparent 1px) 0 0/14px 14px
+    var(--bg);
+  overflow: auto;
+  border-radius: 12px;
+  max-height: 55vh;
+  min-height: 290px;
+  flex: auto;
+}
+.graph-paper {
+  position: relative;
+  margin: auto;
+}
+.graph-paper > svg {
+  position: absolute;
+  inset: 0;
+}
+.graph-paper button {
+  position: absolute;
+  display: grid;
+  justify-content: stretch;
+  gap: 2px;
+  text-align: start;
+  padding: 7px 12px;
+  width: 198px;
+  height: 76px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px #080f1c15;
+}
+.graph-paper button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.graph-paper small {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--accent);
+}
+.graph-paper strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+}
+.graph-paper span {
+  font-size: 11px;
+  white-space: pre;
+  color: var(--muted);
+}
+.flow-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 16px;
+}
+.flow-panel label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.flow-panel select,
+.flow-panel input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  color: var(--fg);
+  background: var(--side);
+}
+.flow-panel article {
+  margin-top: 0;
+}
+.flow-preview {
+  max-width: 880px;
+  width: 100%;
+  margin: auto;
+}
+.flow-preview li {
+  padding: 8px 14px;
+  border-inline-start: 2px solid var(--accent);
+}
+.flow-preview em {
+  margin-left: 10px;
+}
+.flow-preview button {
+  text-align: start;
+}
+#flow-status {
+  color: var(--accent);
+  font-size: 13px;
+}
+#flow-status.invalid {
+  color: var(--danger);
+}
+@media (max-width: 940px) {
+  .flow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 820px) {
+  aside button {
+    min-height: 31px;
+    padding-block: 4px;
+  }
+  aside button:nth-of-type(6),
+  aside button:nth-of-type(9) {
+    margin-top: 5px;
+  }
+}

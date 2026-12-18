@@ -56,7 +56,7 @@ function TeachingPoint({
     </section>
   );
 }
-function Card({ doc }: { doc: Template }) {
+export function Card({ doc }: { doc: Template }) {
   const { language, text } = content(doc);
   const labels = captions[language];
   return (

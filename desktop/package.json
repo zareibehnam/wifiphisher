@@ -5,9 +5,10 @@
   "main": "main.cjs",
   "scripts": {
     "test": "electron . --lab-test",
-    "build": "tsc --noEmit && esbuild app.tsx --bundle --minify --outfile=dist/ui.js --loader:.woff2=file && esbuild template.ts --platform=node --bundle --outfile=dist/schema.cjs",
+    "build": "tsc --noEmit && esbuild app.tsx --bundle --minify --outfile=dist/ui.js --loader:.woff2=file && esbuild template.ts --platform=node --bundle --outfile=dist/schema.cjs && esbuild workflow.ts --platform=node --bundle --outfile=dist/workflow.cjs",
     "start": "electron .",
-    "test:cards": "node template.test.cjs"
+    "test:cards": "node template.test.cjs",
+    "test:graphs": "node workflow.test.cjs"
   },
   "keywords": [],
   "author": "",

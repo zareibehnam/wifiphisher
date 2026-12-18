@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Radio, Monitor } from "lucide-react";
-type Run = {
+export type Run = {
   aps: { id: string; name: string; trusted: boolean }[];
   frames: {
     second: number;
