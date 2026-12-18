@@ -61,6 +61,28 @@ app.whenReady().then(async () => {
       e.senderFrame.url !== url
     )
       throw Error();
+    if (op === "simulate") {
+      if (
+        !["combined", "recovery", "lookalike", "portal"].includes(o.mode) ||
+        !Number.isInteger(o.clients) ||
+        o.clients < 1 ||
+        o.clients > 8 ||
+        !Number.isInteger(o.seed) ||
+        o.seed < 0 ||
+        o.seed > 999999
+      )
+        throw Error("Invalid scenario");
+      return JSON.parse(
+        await python("simulation", [
+          "--mode",
+          o.mode,
+          "--seed",
+          String(o.seed),
+          "--clients",
+          String(o.clients),
+        ]),
+      );
+    }
     if (op === "scan")
       return JSON.parse(
         await python("scanner", [

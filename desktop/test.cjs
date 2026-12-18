@@ -66,7 +66,31 @@ module.exports = async (w) => {
       );
       await delay();
     };
-    for (let i = 0; i < 11; i++) await nav(i);
+    for (let i = 0; i < 12; i++) await nav(i);
+    await change("#clients", "9");
+    click("#start");
+    await wait(() => el("#sim-state").textContent === "Failed");
+    await change("#clients", "3");
+    click("#start");
+    await wait(() => el("#lesson"));
+    click("#pause");
+    await wait(() => el("#pause").textContent === "Resume");
+    click("#pause");
+    await wait(() => el("#pause").textContent === "Pause");
+    click("#stop");
+    await wait(() => el("#sim-state").textContent === "Stopped");
+    await change("#speed", "250");
+    click("#start");
+    await wait(() => el("#sim-state").textContent === "Completed");
+    const last = el("#lesson").textContent;
+    click("#reset");
+    await wait(() => !el("#lesson"));
+    click("#start");
+    await wait(
+      () =>
+        el("#sim-state").textContent === "Completed" &&
+        el("#lesson").textContent === last,
+    );
     await nav(1);
     await change("#search", "Aster");
     await wait(() => document.querySelectorAll("tbody tr").length === 2);
@@ -168,6 +192,19 @@ module.exports = async (w) => {
   console.log(
     "PASS: file dialogs stubbed, valid and malformed PCAP, 3 byte-identical exports",
   );
+  await run(() => document.querySelector('[data-nav="11"]').click());
+  await pause(250);
+  await run(() => document.querySelector("#start").click());
+  await pause(3500);
+  await run(() => document.querySelector("#pause").click());
+  await pause(200);
+  await fs.writeFile(
+    "../simulation.png",
+    (await w.webContents.capturePage()).toPNG(),
+  );
+  console.log(
+    "PASS: simulation validation, start, pause, resume, stop, replay, reset",
+  );
   w.setSize(800, 650);
   await pause(350);
   if (
@@ -179,6 +216,6 @@ module.exports = async (w) => {
   )
     throw Error("overflow");
   console.log(
-    "PASS: 11 pages, isolation, IPC rejection, search, empty, replay, hardware, scenarios, threshold, mute, PCAP, theme, resize",
+    "PASS: 12 pages, isolation, IPC rejection, search, empty, replay, hardware, scenarios, threshold, mute, PCAP, theme, resize",
   );
 };

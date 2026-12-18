@@ -1,3 +1,5 @@
+import { Simulation } from "./Simulation";
+import { Workflow } from "lucide-react";
 import { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -106,6 +108,7 @@ const icons = [
   FileChartColumn,
   ScrollText,
   Settings,
+  Workflow,
 ];
 const colors = ["#29d6b2", "#9990ff", "#ffa56e", "#55bcff"];
 const initial: Policy = {
@@ -119,7 +122,7 @@ function App() {
   const [light, setLight] = state(localStorage.theme === "light");
 
   const labels =
-    "Overview|Networks|Channels|Signal monitor|Hardware|Security|Alerts|PCAP viewer|Reports|Activity log|Settings".split(
+    "Overview|Networks|Channels|Signal monitor|Hardware|Security|Alerts|PCAP viewer|Reports|Activity log|Settings|Simulation".split(
       "|",
     );
   const [page, go] = state(0),
@@ -883,6 +886,7 @@ function App() {
                 <pre>{logs.join("\n")}</pre>
               </section>
             )}
+            {page === 11 && <Simulation note={note} />}
             {page === 10 && (
               <section className="panel">
                 <div className="flex">{toggles}</div>
