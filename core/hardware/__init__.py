@@ -1,0 +1,98 @@
+"""Read-only inventory contracts and deterministic mock data."""
+
+from dataclasses import dataclass
+from enum import StrEnum
+from typing import Protocol
+
+
+class Band(StrEnum):
+    GHZ2 = "2.4 GHz"
+    GHZ5 = "5 GHz"
+    GHZ6 = "6 GHz"
+
+
+class Status(StrEnum):
+    UP = "up"
+    DOWN = "down"
+    UNKNOWN = "unknown"
+
+
+class Diagnostic(StrEnum):
+    OK = "ok"
+    EMPTY = "empty"
+    MISSING_DEPENDENCY = "missing_dependency"
+    UNAVAILABLE = "unavailable"
+    INVALID = "invalid"
+
+
+@dataclass(frozen=True, slots=True)
+class Channel:
+    """Channel numbers can repeat across different frequency bands."""
+
+    band: Band
+    number: int
+
+
+@dataclass(frozen=True, slots=True)
+class Adapter:
+    """An absent capability value means the provider could not determine it."""
+
+    name: str
+    status: Status = Status.UNKNOWN
+    driver: str | None = None
+    chipset: str | None = None
+    channels: tuple[Channel, ...] = ()
+    ap: bool | None = None
+    monitor: bool | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Snapshot:
+    diagnostic: Diagnostic
+    adapters: tuple[Adapter, ...] = ()
+    removed: tuple[str, ...] = ()
+
+
+class Provider(Protocol):
+    """Report only local hardware metadata. Never change device state."""
+
+    def read(self) -> tuple[Adapter, ...]: ...
+
+
+@dataclass(slots=True)
+class MockProvider:
+    adapters: tuple[Adapter, ...] = ()
+    failure: Diagnostic | None = None
+
+    def read(self) -> tuple[Adapter, ...]:
+        if self.failure is Diagnostic.MISSING_DEPENDENCY:
+            raise ModuleNotFoundError
+        if self.failure is Diagnostic.UNAVAILABLE:
+            raise OSError
+        if self.failure is not None:
+            raise ValueError("invalid_mock_failure")
+        return self.adapters
+
+
+class Inventory:
+    """Compare successful reads. An unavailable provider cannot confirm removal."""
+
+    def __init__(self, provider: Provider) -> None:
+        self._provider = provider
+        self._previous: set[str] = set()
+
+    def refresh(self) -> Snapshot:
+        try:
+            adapters = self._provider.read()
+        except (ModuleNotFoundError, FileNotFoundError):
+            return Snapshot(Diagnostic.MISSING_DEPENDENCY)
+        except OSError:
+            return Snapshot(Diagnostic.UNAVAILABLE)
+        names = {adapter.name for adapter in adapters}
+        if len(names) != len(adapters) or any(not name.strip() for name in names):
+            return Snapshot(Diagnostic.INVALID)
+        missing = tuple(sorted(self._previous - names))
+        self._previous = names
+        return Snapshot(
+            Diagnostic.OK if adapters else Diagnostic.EMPTY, adapters, missing
+        )

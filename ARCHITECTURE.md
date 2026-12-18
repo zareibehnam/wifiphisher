@@ -72,3 +72,12 @@ Services stop in reverse order, each with a separate cooperative timeout.
 A service error is surfaced after attempting the remaining releases.
 An adapter that blocks the event loop or suppresses cancellation cannot be
 forcibly stopped by asyncio. Keep blocking work out of these contracts.
+
+## ADR 7 • Hardware inventory
+
+A read-only Provider returns immutable snapshots of local adapter metadata.
+Inventory compares interface names across successful reads. A rename therefore
+looks like removal and addition. A provider failure never implies disconnection.
+Unknown flags remain distinct from false. Channels include band identity.
+Fixtures are separate from physical evidence. Do not retain persistent hardware
+identifiers, capture traffic or change radio state.

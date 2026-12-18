@@ -32,3 +32,12 @@ Verified 352c3f1 at origin. Added core/runtime.py and tests/unit/test_runtime.py
 Extended the isolated import test in tests/unit/test_contracts.py and recorded
 the cleanup contract in ARCHITECTURE.md. The new lifetime tests use only
 fake collaborators. See TEST_REPORT.md for the regression and fix.
+
+## 2026-12-18 • Phase 2 review and P03 fixtures
+
+Verified 2330e97 on GitHub. Reviewed the service contracts, startup and
+cancellation evidence. The 22-test warning-strict run passed and the inherited
+runtime and license matched master. Proceeded to mock inventory only.
+Added core/hardware/__init__.py, scripts/demo.py, tests/unit/test_hardware.py
+and tests/hardware/README.md. Updated README.md, ARCHITECTURE.md and session
+records. No physical device or network information was read.

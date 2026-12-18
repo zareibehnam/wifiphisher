@@ -56,3 +56,18 @@ translation at the service boundaries after lint review.
 Repeated the P01 inventory diff, unittest and pytest commands and the three
 core quality commands above. Both runners passed 22 tests. Ruff and strict
 mypy passed on eight files. No services or wireless adapters were accessed.
+
+## 2026-12-18 • P02 review and P03 synthetic inventory
+
+`python -W error -m unittest discover -s tests/unit` passed 22 tests before
+P03. `git diff --exit-code master..HEAD -- wifiphisher/ setup.py LICENSE.txt bin/`
+reported no changes. The hardware test initially failed import before
+implementation. `python -S -m scripts.demo` printed two fictional adapters
+marked synthetic. Corrected the demo formatting after the first format check.
+
+Repeated the P01 inventory diff and both suite commands. The same 28 tests
+passed under unittest and pytest. The P02 lint, format and strict type commands
+passed on 11 files. Mock coverage includes multi-band channels, unknown flags,
+empty inventory, adapter removal, duplicate names, unavailable providers,
+missing dependencies and recovery. All [physical cases](tests/hardware/README.md)
+remain pending.

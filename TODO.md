@@ -39,9 +39,9 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 **Acceptance** — Inject fake services through a typed contract and verify zero imports of CLI or legacy modules.
 
-- [ ] P02.01 Separate core services from CLI
-- [ ] P02.02 Define service interfaces
-- [ ] P02.03 Implement dependency injection
+- [x] P02.01 Separate core services from CLI
+- [x] P02.02 Define service interfaces
+- [x] P02.03 Implement dependency injection
 
 **Acceptance** — Defaults are offline. Reject unknown keys, unsafe modes and out-of-range values before startup.
 
@@ -49,17 +49,17 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 **Acceptance** — Prove startup order, rollback on partial failure and repeatable stop with fake services.
 
-- [ ] P02.05 Implement application lifecycle management
+- [x] P02.05 Implement application lifecycle management
 
 **Acceptance** — Assert stable error codes and structured records with no user data or exception text.
 
 - [x] P02.06 Implement structured logging
-- [ ] P02.07 Implement centralized error handling
+- [x] P02.07 Implement centralized error handling
 
 **Acceptance** — Show successful completion, fault handling, cancellation and no pending owned tasks on stop.
 
-- [ ] P02.08 Implement background task management
-- [ ] P02.09 Implement cancellation support
+- [x] P02.08 Implement background task management
+- [x] P02.09 Implement cancellation support
 
 **Acceptance** — Test subscription order, unsubscribe and isolation of a failing consumer.
 
@@ -67,8 +67,8 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 **Acceptance** — Prove reverse cleanup continues after one failure and completes after cancellation.
 
-- [ ] P02.11 Implement graceful shutdown
-- [ ] P02.12 Implement resource cleanup
+- [x] P02.11 Implement graceful shutdown
+- [x] P02.12 Implement resource cleanup
 
 **Acceptance** — Report the target version and non-sensitive ready or unavailable results using injected probes.
 
@@ -78,7 +78,7 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 **Acceptance** — Run the isolated unit suite, Ruff and strict type checking on all core files.
 
-- [ ] P02.16 Add unit tests
+- [x] P02.16 Add unit tests
 
 ## Phase 3 — Wireless Hardware Manager
 

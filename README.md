@@ -18,6 +18,13 @@ The [audit](docs/AUDIT.md) inventories the original source without executing it.
 The legacy installer, command line, pages and data remain in the history and
 checkout for review. Do not run them to install or test v2.
 
+## Try the hardware inventory with fictional data
+
+Run `python3 -S -m scripts.demo` to print a JSON snapshot of two mock
+adapters. The output is marked synthetic. A null flag means unknown.
+There is no device access in this demo. Physical validation uses a separate
+[checklist](tests/hardware/README.md).
+
 ## Development guide
 
 | Need | Start here |
