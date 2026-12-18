@@ -53,3 +53,5 @@ Distributed under [GNU GPL version 3](LICENSE.txt), without warranty.
 ## Defensive review
 
 Run `python3 -S -m scripts.defense` or follow the [offline guide](docs/DEFENSE.md).
+
+Orbit desktop is available for synthetic review. See [architecture](ARCHITECTURE.md).

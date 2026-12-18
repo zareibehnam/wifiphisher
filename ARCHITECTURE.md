@@ -154,3 +154,10 @@ Use phase four Observation objects and an injected inventory. Keep windows
 per replay and bounded reviews per monitor to avoid carrying event counts
 between independent examples. A strict private USER0 schema eliminates
 payloads at the input boundary. See [defensive review](docs/DEFENSE.md).
+
+## Orbit desktop
+The English-only React renderer uses a sandboxed Electron preload with a
+fixed lab request interface. Python runs per request with bounded output
+and timeout. Synthetic hardware, scanner and independent defense fixtures
+remain separate. Build in desktop with npm ci and npm run build. Run npm
+start or npm test with a graphical session (xvfb-run -a npm test on Linux).

@@ -9,3 +9,5 @@ no live implementation. P04.02–08 have only synthetic display evidence.
 Keep real acceptance separate. P05 synthetic checks passed. Review
 [results](TEST_REPORT.md) and [limitations](docs/DEFENSE.md). Verify
 authorized remote delivery before closing P05.01–18.
+
+Review Orbit keyboard accessibility and native file chooser interaction before closing desktop tasks.

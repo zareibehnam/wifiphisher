@@ -569,3 +569,5 @@ observations, so they remain unchecked. There is no live network source.
 P05.01–18 implemented for the synthetic scope in 15e9b9a and tested on
 Kali ARM64. See TEST_REPORT.md and docs/DEFENSE.md. Boxes remain open
 pending verified remote delivery under AGENTS.md.
+
+Orbit preview provides partial P12/P13 evidence. English only by user request. No full phase closure.
