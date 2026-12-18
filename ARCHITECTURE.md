@@ -190,3 +190,17 @@ and never displays a credential form or working QR code.
 Background reading for maintainers includes the FTC guides to
 [phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams)
 and [QR code safety](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information).
+
+## Phase 8 • Local teaching documents
+
+The UI and Electron main process share desktop/template.ts. The build
+emits the Node validator alongside the renderer in dist. Version 1 has
+fixed translation keys and allowlisted presentation options. English is
+required. Paired notes stack in narrow containers. React renders text
+nodes and trusted icons. The preview has no links, forms, script hooks,
+remote media, or dynamic CSS text. Content filters complement the closed
+schema. They cannot detect every possible secret in ordinary prose.
+
+Only the native dialog selects paths. Reads require a regular JSON file
+and a bounded UTF-8 read up to 16384 bytes. Writes create new files only.
+The editor operates independently of Mac telemetry and all legacy assets.

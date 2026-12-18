@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "locale": "en",
+  "color": "Iris",
+  "font": "Serif",
+  "layout": "Stacked",
+  "size": 18,
+  "copy": {
+    "en": {
+      "heading": "An unexpected approval",
+      "scene": "During a quiet lunch, Sam sees an account approval notice without starting a sign-in.",
+      "signal": "Repeated requests do not mean the request is valid.",
+      "action": "Deny the request and review recent activity through the usual account settings."
+    }
+  }
+}

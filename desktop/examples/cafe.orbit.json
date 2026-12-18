@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "locale": "en",
+  "color": "Lagoon",
+  "font": "Sans",
+  "layout": "Paired",
+  "size": 16,
+  "copy": {
+    "en": {
+      "heading": "Which network belongs to the café?",
+      "scene": "At Cedar Café, Ari sees two guest networks with similar names. One has a stronger signal.",
+      "signal": "A familiar name and a strong signal do not identify the operator.",
+      "action": "Ask staff which network guests should use before connecting."
+    },
+    "de": {
+      "heading": "Welches Netz gehört zum Café?",
+      "scene": "Im Café Cedar sieht Ari zwei ähnlich benannte Gastnetze. Eines hat ein stärkeres Signal.",
+      "signal": "Der Name und die Signalstärke sagen nichts über den Betreiber aus.",
+      "action": "Vor dem Verbinden beim Personal nach dem richtigen Gastnetz fragen."
+    },
+    "fa": {
+      "heading": "کدام شبکه متعلق به کافه است؟",
+      "scene": "آری در کافه سدر دو شبکه مهمان با نام‌های مشابه می‌بیند. سیگنال یکی قوی‌تر است.",
+      "signal": "نام آشنا و سیگنال قوی هویت صاحب شبکه را مشخص نمی‌کنند.",
+      "action": "پیش از اتصال از کارکنان کافه نام شبکه مهمان را بپرسید."
+    }
+  }
+}

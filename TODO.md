@@ -577,3 +577,5 @@ P06.01–18 synthetic implementation tested at 440902c. Remote verification pend
 Mac link display verified independently of P03/P04 hardware acceptance. Real scanner and accuracy checks remain open.
 
 P07.01–20 implemented and tested locally at dab754b. Checkboxes pending verified remote delivery per AGENTS.md.
+
+P08.01–20 implemented for static lesson cards and tested on Kali at 3b68656. Pending verified remote delivery before checkbox closure.

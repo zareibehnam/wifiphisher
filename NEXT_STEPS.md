@@ -17,3 +17,5 @@ P06 local verification complete. Review remote delivery before closing items.
 For a Mac link retest, follow README.md and run the Electron lab test with --check-link. Keep physical scanner acceptance separate.
 
 P07 local acceptance passed. Verify authorized remote delivery before closing P07. Review the P08 offline design scope independently.
+
+P08 local checks passed. Verify authorized remote delivery before closing items and review P09 separately.

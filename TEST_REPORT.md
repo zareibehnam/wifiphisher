@@ -239,3 +239,21 @@ strict mypy passed on 33 Python files. Expected negative IPC and PCAP cases
 logged errors. A D-Bus warning did not prevent launch. Verified the new
 Awareness window separately on the Kali XFCE desktop. Mac telemetry was
 excluded from this run.
+
+## Phase 8 • Kali ARM64
+
+At 3b68656 the Mac build and npm run test:cards passed. The same file
+suite passed on Kali via Electron in Node mode. Tested v1 round trip,
+missing locale fallback, invalid structure, forbidden fields, non-text
+inputs, invalid bytes, oversize, symlink, cancel and existing destination.
+Electron --lab-test under Xvfb exercised four text edits, accent, type,
+size and layout in three languages at two widths, RTL Tab order, import
+and export, malformed version, fallback, and no new renderer requests.
+File selection dialogs used test doubles. Files were read and written on
+disk. Phone preview is an Electron layout test.
+
+All 14 pages passed. The 96 awareness paths, 94 Python cases, 25 subtests,
+baseline, Ruff, formatting and strict mypy on 33 sources passed. Expected
+negative cases logged errors. A D-Bus warning did not prevent launch.
+Confirmed Designer in a separate XFCE window. No radio or host link test
+was required.

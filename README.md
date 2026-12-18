@@ -78,3 +78,17 @@ depends on the first choice. Use Phone for a 390 px card or Desktop for
 the wider layout. Reset clears all totals. Leaving Awareness also clears
 progress. Changing lessons discards unfinished steps but keeps the counts
 of decisions already made. Repeats count as new attempts.
+
+## Designer
+
+In a new Orbit window, select Simulation in the header, then Designer in
+the sidebar. Edit the four plain text blocks and the visual controls.
+Use Preview to expand the document. The Phone card is up to 390 CSS pixels
+wide. The editor stays in English. Card copy can be English, German or
+Persian. Missing translations fall back to English. Editing that fallback
+starts a copy for the requested language.
+
+Import the examples from desktop/examples. Use Export JSON with a new
+filename before leaving the page. Drafts are temporary. Keep the teaching
+text fictional and free of private information. The card is a static local
+lesson, with no learner inputs. The file format does not support web pages.

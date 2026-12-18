@@ -125,3 +125,5 @@ P06 at 440902c adds core/simulation.py, CLI, isolation tests and desktop/Simulat
 Added the English Mac Wi-Fi view, Swift helper and fixed Fusion IPC in bd7e79e. Corrected clock skew handling in 27d25dc. Verified the new Kali shortcut and live chart.
 
 P07 adds desktop/Awareness.tsx, lessons.ts, awareness.css and check-awareness.cjs. Verified branch and session privacy checks on Kali ARM64 at dab754b. See TEST_REPORT.md.
+
+P08 adds desktop/Designer.tsx, designer.css, template.ts, template-files.cjs, examples and tests. See TEST_REPORT.md for Kali evidence.
