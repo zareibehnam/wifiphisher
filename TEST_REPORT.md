@@ -82,3 +82,14 @@ successfully. Repeated the documented baseline comparison, unittest, pytest,
 Ruff, mypy and Git whitespace checks. The snapshot matched, both runners
 passed 28 tests, all 11 Python files passed quality checks and the working
 tree was clean. This check used the same macOS host.
+
+## 2026-12-18 • Local interface metadata
+
+Darwin arm64 and Python 3.14.2. The first targeted pytest run failed because
+core.hardware.linux did not exist. Implemented the provider and verified
+temporary sysfs trees for wireless identification, sorted multiple interfaces,
+state and metadata, catalog matching, denied access, missing roots, unstable
+reads, unplug and recovery. No system devices or installed catalogs were used.
+
+The baseline diff and both suite commands from P01 passed with 35 tests.
+The three P02 quality commands passed on 13 files. Git whitespace checks passed.

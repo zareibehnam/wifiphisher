@@ -81,3 +81,15 @@ looks like removal and addition. A provider failure never implies disconnection.
 Unknown flags remain distinct from false. Channels include band identity.
 Fixtures are separate from physical evidence. Do not retain persistent hardware
 identifiers, capture traffic or change radio state.
+
+## ADR 8 • Local Linux inventory
+
+Identify wireless interfaces from the phy80211 link or wireless directory
+under /sys/class/net. Compare the interface name, inode and radio link before
+and after reading metadata. Reject unstable reads. Use the driver link and
+[operational state](https://docs.kernel.org/networking/operstates.html).
+Only extract the vendor and model codes from PCI or USB aliases. The optional
+[PCI](https://manpages.debian.org/trixie/pciutils/pci.ids.5.en.html) and
+[USB](https://packages.debian.org/trixie/all/usb.ids/filelist) catalogs in
+/usr/share/misc can provide a device label. The label may describe an adapter
+family rather than a precise chip revision. Never infer a chip from a driver.

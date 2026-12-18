@@ -53,3 +53,11 @@ All 331 phase task descriptions matched the submitted plan in order. A fresh
 full local clone reproduced the suite without local untracked files. Updated
 TODO.md, TEST_REPORT.md, NEXT_STEPS.md, CHANGELOG.md and this log.
 Hardware validation requires a separate Kali host and compatible device.
+
+## 2026-12-18 • P03 Linux metadata
+
+Resumed from a3d8f6b, matching GitHub. All 28 earlier tests passed.
+Added core/hardware/linux.py and tests/unit/test_linux.py. Extended
+core/hardware/__init__.py with model identifiers, operational states and
+permission diagnostics. Updated ARCHITECTURE.md and the session records.
+Tests used temporary files only. No physical acceptance was claimed.

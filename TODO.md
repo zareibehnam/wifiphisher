@@ -82,6 +82,8 @@ This is the sole task ledger. Each checkbox inherits its group acceptance test a
 
 ## Phase 3 — Wireless Hardware Manager
 
+Local Linux metadata is implemented for P03.01–03 and P03.07. Physical verification remains pending.
+
 **Acceptance** — Use fixtures covering multiple radios and unknown fields. Verify every displayed field with a physical adapter on Kali.
 
 - [ ] P03.01 Detect available wireless interfaces

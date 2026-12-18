@@ -12,4 +12,5 @@
 
 * Verified offline checks in a fresh clone and recorded the P03 handoff.
 
+* Added a read-only Linux interface provider and synthetic filesystem tests.
 Earlier history remains in [CHANGELOG](CHANGELOG).

@@ -14,6 +14,10 @@ class Band(StrEnum):
 class Status(StrEnum):
     UP = "up"
     DOWN = "down"
+    DORMANT = "dormant"
+    LOWER_LAYER_DOWN = "lowerlayerdown"
+    TESTING = "testing"
+    NOT_PRESENT = "notpresent"
     UNKNOWN = "unknown"
 
 
@@ -23,6 +27,7 @@ class Diagnostic(StrEnum):
     MISSING_DEPENDENCY = "missing_dependency"
     UNAVAILABLE = "unavailable"
     INVALID = "invalid"
+    PERMISSION_DENIED = "permission_denied"
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,6 +49,7 @@ class Adapter:
     channels: tuple[Channel, ...] = ()
     ap: bool | None = None
     monitor: bool | None = None
+    model_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,6 +92,8 @@ class Inventory:
             adapters = self._provider.read()
         except (ModuleNotFoundError, FileNotFoundError):
             return Snapshot(Diagnostic.MISSING_DEPENDENCY)
+        except PermissionError:
+            return Snapshot(Diagnostic.PERMISSION_DENIED)
         except OSError:
             return Snapshot(Diagnostic.UNAVAILABLE)
         names = {adapter.name for adapter in adapters}
