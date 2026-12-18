@@ -14,3 +14,5 @@ and preserve isolation of simulation inputs. Keep the P03 physical checklist
 open. Use README.md to retest the optional Mac connection display.
 Review native file picker interaction and keyboard accessibility before
 closing the remaining desktop tasks.
+
+Use desktop --verify-live for a live-only startup check with the sender running. Use --lab-test only for explicit synthetic test runs.

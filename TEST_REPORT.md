@@ -280,3 +280,11 @@ All 15 views passed, including 96 awareness paths. Both Python runners
 passed 94 tests, pytest reported 25 subtests. Baseline, Ruff, formatting
 and strict mypy passed on 33 Python files. Verified the Builder XFCE window
 separately. No real network interaction was used in the scenario.
+
+## Live startup on Kali ARM64
+
+At 50b407e, npm run build passed on the Mac. Electron desktop --verify-live
+under Xvfb received three distinct current-link samples. The test rejected
+any IPC except mac-link and checked that the lab shell was absent.
+Confirmed Live in a separate XFCE window with five samples. No nearby
+network inventory or other physical hardware acceptance was performed.

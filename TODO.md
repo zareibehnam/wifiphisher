@@ -582,3 +582,5 @@ P08.01–20 implemented for static lesson cards and tested on Kali at 3b68656.
 P09.01–13 tested locally and on Kali through 1803779. See TEST_REPORT.md for acceptance evidence.
 
 Verified origin/v2-development at bf00de9 including P05–P08 through 82253ac. Closure applies to the documented offline scope only.
+
+Live startup verification covers current-link telemetry only and does not change physical scanner tasks.
