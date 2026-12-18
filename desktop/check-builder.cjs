@@ -33,8 +33,11 @@ module.exports = async (w, run, checks) => {
     await w.webContents.executeJavaScript(
       "document.querySelector(" + JSON.stringify(selector) + ").focus()",
     );
-    for (const type of ["keyDown", "keyUp"])
-      w.webContents.sendInputEvent({ type, keyCode: "Enter" });
+    for (const type of ["keyDown", "char", "keyUp"])
+      w.webContents.sendInputEvent({
+        type,
+        keyCode: type === "char" ? "\r" : "Enter",
+      });
     await pause(100);
   };
   const waitFor = async (fn) => {
@@ -57,7 +60,20 @@ module.exports = async (w, run, checks) => {
     await click("#blank");
     assert(await run(() => document.querySelector("#play-flow").disabled));
     await enter("#add-node");
+    assert.equal(
+      await run(() => document.querySelectorAll("[data-node]").length),
+      2,
+      "add by keyboard",
+    );
     await enter('[data-node="1"]');
+    assert.equal(
+      await run(
+        () =>
+          document.querySelector("[data-node][aria-pressed=true]").dataset.node,
+      ),
+      "1",
+      "select by keyboard",
+    );
     await click("#add-node");
     await waitFor(() => !document.querySelector("#save-flow").disabled);
     chosen = path.join(__dirname, "examples", "cafe.orbit.json");
