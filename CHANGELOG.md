@@ -16,4 +16,5 @@
 
 * Added an offline timeline, profile checks and filtered signal histories.
 
+* Added synthetic text, CSV and JSON views with time and label handling.
 Earlier history remains in [CHANGELOG](CHANGELOG).

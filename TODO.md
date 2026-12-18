@@ -135,27 +135,27 @@ Synthetic work is independent of P03 hardware acceptance. P04.01 is deferred. P0
 
 **Acceptance** — Use known observations to verify stable ordering, filter combinations, time bounds and chart totals.
 
-- [ ] P04.09 Implement network filtering
-- [ ] P04.10 Implement network sorting
-- [ ] P04.11 Implement network search
-- [ ] P04.12 Implement signal history
+- [x] P04.09 Implement network filtering
+- [x] P04.10 Implement network sorting
+- [x] P04.11 Implement network search
+- [x] P04.12 Implement signal history
 - [ ] P04.13 Implement channel utilization visualization
 - [ ] P04.14 Implement frequency distribution visualization
-- [ ] P04.15 Analyze WPA2 configuration
+- [x] P04.15 Analyze WPA2 configuration
 
 **Acceptance** — Test known, mixed and unknown indicators against curated fixtures without inferring unsupported capabilities.
 
-- [ ] P04.16 Analyze WPA3 configuration
-- [ ] P04.17 Analyze PMF indicators
-- [ ] P04.18 Review Wi-Fi 4 compatibility
-- [ ] P04.19 Review Wi-Fi 5 compatibility
-- [ ] P04.20 Review Wi-Fi 6 compatibility
-- [ ] P04.21 Review Wi-Fi 6E compatibility
-- [ ] P04.22 Review Wi-Fi 7 compatibility
+- [x] P04.16 Analyze WPA3 configuration
+- [x] P04.17 Analyze PMF indicators
+- [x] P04.18 Review Wi-Fi 4 compatibility
+- [x] P04.19 Review Wi-Fi 5 compatibility
+- [x] P04.20 Review Wi-Fi 6 compatibility
+- [x] P04.21 Review Wi-Fi 6E compatibility
+- [x] P04.22 Review Wi-Fi 7 compatibility
 
 **Acceptance** — Round-trip synthetic rows with Unicode and escaping. Prevent spreadsheet formula evaluation and pass the mock suite.
 
-- [ ] P04.23 Implement mock scanner
+- [x] P04.23 Implement mock scanner
 - [ ] P04.24 Implement JSON export
 - [ ] P04.25 Implement CSV export
 - [ ] P04.26 Add scanner tests

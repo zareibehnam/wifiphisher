@@ -131,3 +131,12 @@ RF quality is a clamped visual scale from the [audit](docs/AUDIT.md).
 Channel busy time is an independent fixture series per center frequency.
 Only selected rows contribute to network counts. A filter cannot change
 the channel's simulated busy percentage. No measure describes real traffic.
+
+## ADR 12 • Safe export boundary
+
+The synthetic viewer writes one selection to stdout in the requested format.
+JSON preserves literal names. CSV quotes all cells and marks formula-like
+or control-bearing SSIDs with a reversible text prefix. Only SSIDs contain
+free-form text. Other fields are constrained identifiers, numbers, enums or
+machine-generated arrays. See [CSV injection risks](https://community.owasp.org/attacks/CSV_Injection).
+No spreadsheet client or re-export behavior is assumed.

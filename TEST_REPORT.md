@@ -149,3 +149,14 @@ Checks cover repeatability without sockets or subprocesses, signal clamping,
 unsupported metadata, WPA2, WPA3, PMF, generation mapping, Unicode search,
 duplicate names, stable sorting, limits, missing signal, time selection,
 frequency counts and channel load. No live observations were made.
+
+## 2026-12-18 • P04 terminal and files
+
+The export test initially failed import before implementation. Reran the
+baseline comparison, both suite commands and all three P02 quality commands.
+76 tests passed in both runners with 25 pytest subtests. Ruff, format and
+strict mypy passed on 25 files. Verified JSON and CSV round trips, control
+characters, quotes, Unicode, dangerous cell prefixes, empty results, restricted
+arguments and input isolation. No spreadsheet application was run.
+`python -S -m scripts.scanner --channel 1` showed separate 2412 and 5955 MHz
+rows and independent percentages.

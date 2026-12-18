@@ -87,3 +87,10 @@ Verified d11f711 at origin and reran the P03 checks before advancing. Physical
 P03 cases remain open. Added core/scanner/{__init__,selection}.py and
 tests/unit/test_{scanner,selection}.py. Updated ARCHITECTURE.md and session
 records. Ten fictional entries span eight frames. Evidence in TEST_REPORT.md.
+
+## 2026-12-18 • P04 exports
+
+Verified 2d263d6 on GitHub. Added core/scanner/exports.py, scripts/scanner.py
+and tests/unit/test_scanner_exports.py. Updated ARCHITECTURE.md, TODO.md
+and session documents. The same selection feeds all formats. Charts separate
+center frequencies even when channel numbers coincide.
