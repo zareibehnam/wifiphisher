@@ -42,11 +42,13 @@ app.whenReady().then(async () => {
     backgroundColor: "#0c1019",
     autoHideMenuBar: true,
     webPreferences: {
-      additionalArguments: process.argv.includes("--mac-view")
-        ? ["--start-link"]
-        : process.argv.includes("--awareness-view")
-          ? ["--start-awareness"]
-          : [],
+      additionalArguments: process.argv.includes("--designer-view")
+        ? ["--start-designer"]
+        : process.argv.includes("--mac-view")
+          ? ["--start-link"]
+          : process.argv.includes("--awareness-view")
+            ? ["--start-awareness"]
+            : [],
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
@@ -69,6 +71,8 @@ app.whenReady().then(async () => {
       e.senderFrame.url !== url
     )
       throw Error();
+    if (op === "card-open" || op === "card-save")
+      return require("./template-files.cjs").exchange(w, dialog, op, o);
     if (op === "mac-link") return require("./link.cjs").readLink();
     if (op === "simulate") {
       if (

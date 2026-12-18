@@ -5,8 +5,9 @@
   "main": "main.cjs",
   "scripts": {
     "test": "electron . --lab-test",
-    "build": "tsc --noEmit && esbuild app.tsx --bundle --minify --outfile=dist/ui.js --loader:.woff2=file",
-    "start": "electron ."
+    "build": "tsc --noEmit && esbuild app.tsx --bundle --minify --outfile=dist/ui.js --loader:.woff2=file && esbuild template.ts --platform=node --bundle --outfile=dist/schema.cjs",
+    "start": "electron .",
+    "test:cards": "node template.test.cjs"
   },
   "keywords": [],
   "author": "",

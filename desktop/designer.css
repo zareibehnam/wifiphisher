@@ -1,0 +1,183 @@
+.designer {
+  min-width: 0;
+}
+.design-grid {
+  display: grid;
+  grid-template-columns: minmax(325px, 34%) 1fr;
+  gap: 16px;
+  margin-top: 12px;
+}
+#card-status:not(:empty) {
+  padding: 10px 0;
+  color: var(--accent);
+}
+.edit-pane {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  min-width: 0;
+}
+.edit-pane label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 0;
+}
+.edit-pane select,
+.edit-pane textarea {
+  padding: 7px;
+  display: block;
+  font:
+    13px/1.45 "Noto Sans",
+    sans-serif;
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--fg);
+}
+.edit-pane textarea {
+  resize: vertical;
+  width: 100%;
+  margin-top: 4px;
+}
+.edit-pane [data-palette] {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+}
+.edit-pane [aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--fg);
+}
+.type-row {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.15fr;
+  gap: 7px;
+}
+.type-row select {
+  width: 100%;
+  margin-top: 4px;
+}
+.canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+.dot-stage {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 15px 15px;
+  border-radius: 12px;
+  padding: 22px 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.paper-box {
+  width: 100%;
+  container-type: inline-size;
+}
+.paper-box.narrow {
+  max-width: 390px;
+}
+.paper {
+  background: #fff;
+  box-shadow: 0 8px 26px #0002;
+  border-radius: 15px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.paper-head,
+.paper strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.paper-head {
+  justify-content: space-between;
+  background: color-mix(in srgb, currentColor 10%, white);
+  padding: 16px 22px;
+  font-size: 0.84em;
+  border-top: 5px solid currentColor;
+}
+.paper-head bdi {
+  font: 700 11px monospace;
+  letter-spacing: 1px;
+}
+.paper svg {
+  width: 20px;
+  flex-shrink: 0;
+}
+.paper-copy {
+  padding: 24px;
+}
+.paper-copy h3 {
+  margin: 0 0 12px;
+  font-size: 1.5em;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+.paper-copy div:not(.points) {
+  color: #28364c;
+}
+.points {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.teach-point {
+  border: 1px solid #dfe5ec;
+  border-radius: 11px;
+  padding: 14px;
+  min-width: 0;
+}
+.teach-point strong {
+  margin-bottom: 6px;
+  font-size: 0.93em;
+}
+.teach-point div {
+  font-size: 0.92em;
+}
+@container (min-width:480px) {
+  .points.Paired {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.designer dialog {
+  width: min(95vw, 960px);
+  box-sizing: content-box;
+  max-width: calc(100vw - 80px);
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px;
+}
+.designer dialog.narrow {
+  width: 390px;
+}
+.designer dialog .row {
+  margin-bottom: 15px;
+}
+.designer dialog::backdrop {
+  background: #020916cf;
+}
+@media (max-width: 940px) {
+  .design-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 820px) {
+  aside {
+    gap: 2px;
+  }
+  aside button {
+    padding-block: 5px;
+  }
+}

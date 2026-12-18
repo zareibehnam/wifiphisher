@@ -32,6 +32,7 @@ module.exports = async (w, checks) => {
   });
   if (process.argv.includes("--check-link"))
     await require("./check-link.cjs")(w);
+  await require("./check-designer.cjs")(w, run, checks);
   await require("./check-awareness.cjs")(w, run, checks);
   await pause(350);
   await fs.writeFile(
@@ -219,6 +220,6 @@ module.exports = async (w, checks) => {
   )
     throw Error("overflow");
   console.log(
-    "PASS: 13 pages, isolation, IPC rejection, search, empty, replay, hardware, scenarios, threshold, mute, PCAP, theme, resize",
+    "PASS: 14 pages, isolation, IPC rejection, search, empty, replay, hardware, scenarios, threshold, mute, PCAP, theme, resize",
   );
 };
