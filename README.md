@@ -49,3 +49,7 @@ work of its [contributors](https://github.com/wifiphisher/wifiphisher/graphs/con
 from an idea by [Dan McInerney](https://github.com/DanMcInerney) in 2015.
 Modified for the defensive v2 project on 2026-12-18.
 Distributed under [GNU GPL version 3](LICENSE.txt), without warranty.
+
+## Defensive review
+
+Run `python3 -S -m scripts.defense` or follow the [offline guide](docs/DEFENSE.md).

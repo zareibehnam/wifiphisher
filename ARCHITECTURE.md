@@ -147,3 +147,10 @@ The same Selection feeds terminal, CSV, JSON and HTML. For offline use,
 embed trusted CSS and inline signal graphics at generation time. The HTML
 allows native keyboard disclosure without scripts, forms or external assets.
 Package report.css alongside report.py in any future v2 distribution.
+
+## ADR 14 • Offline defensive evidence
+
+Use phase four Observation objects and an injected inventory. Keep windows
+per replay and bounded reviews per monitor to avoid carrying event counts
+between independent examples. A strict private USER0 schema eliminates
+payloads at the input boundary. See [defensive review](docs/DEFENSE.md).
