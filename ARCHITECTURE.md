@@ -164,3 +164,16 @@ start or npm test with a graphical session (xvfb-run -a npm test on Linux).
 
 ## Phase 6
 The pure Python engine precomputes immutable frames. Orbit controls playback locally. Seed selects the affected client. DHCP and DNS are symbolic and portal training is text only.
+
+## Mac connection view
+
+The Mac helper reads only current-link CoreWLAN measurements and publishes
+one bounded sample every five seconds to Fusion guestVar orbitlink. Base64
+is for transport only. Treat the guest variable as untrusted telemetry.
+Electron polls one fixed vmtoolsd command in Mac mode and validates keys
+and ranges. No network listener, credentials, network identifiers, packet
+bodies or discovery requests are used by the bridge. Up to 60 samples
+remain in memory until leaving the view. Two advancing host timestamps
+establish freshness. Local receipt age over 15 seconds marks a stale value.
+An absent link or unreadable metrics can produce a timestamp-only sample.
+No data is fed into the simulation or detection rules.

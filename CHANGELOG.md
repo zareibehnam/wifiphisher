@@ -30,3 +30,5 @@ Added synthetic inventory comparisons, scoped suppressions, risk explanations, b
 Orbit desktop preview covers synthetic hardware, signals, channels, alert policies, PCAP and reports.
 
 Added four offline Simulation lessons with deterministic topology playback.
+
+Added an optional read-only Mac link chart, a simulation switch and stale data indication.

@@ -207,3 +207,17 @@ npm run build passed on macOS. Electron --lab-test on Kali ARM64 under Xvfb pass
 
 ## P06 Kali ARM64
 440902c passed python -S -W error -m unittest discover -s tests/unit and pytest on 94 cases plus 25 pytest subtests. Baseline, Ruff, formatting and strict mypy passed on 33 sources. Electron --lab-test under Xvfb passed 12 views, invalid client count, start, pause, resume, stop, replay and reset. Unit tests guard file, socket and subprocess entry points during replay. No physical tests.
+
+## Mac Wi-Fi bridge on Kali ARM64
+
+Compiled Link.swift on macOS and built desktop with npm run build.
+Initial live test rejected valid samples because the guest clock lagged
+the host by about 24 seconds. Switched freshness checks to local receipt
+time and distinct sample timestamps. Reran on 27d25dc with the sender active.
+94 tests and 25 pytest subtests passed. The Electron Node runtime passed
+desktop/link.test.cjs. Under Xvfb, Electron desktop --lab-test --check-link
+verified three real samples, rendered values, simulated stale clock,
+switching back to fixtures and the 12-page regression suite. The XFCE
+shortcut also showed Live in a separate window. Expected negative IPC
+and malformed input cases logged errors. A D-Bus scope warning did not
+prevent launch. No nearby networks or client devices were surveyed.

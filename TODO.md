@@ -573,3 +573,5 @@ pending verified remote delivery under AGENTS.md.
 Orbit preview provides partial P12/P13 evidence. English only by user request. No full phase closure.
 
 P06.01–18 synthetic implementation tested at 440902c. Remote verification pending before checkbox closure.
+
+Mac link display verified independently of P03/P04 hardware acceptance. Real scanner and accuracy checks remain open.

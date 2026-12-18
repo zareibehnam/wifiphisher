@@ -59,3 +59,13 @@ Orbit desktop is available for synthetic review. See [architecture](ARCHITECTURE
 ## Simulation
 
 Select Simulation in Orbit, choose a lesson, 1–8 clients and a seed from 0 to 999999. Start, pause and select a past event to inspect its state. Leaving the page ends playback. Run `python3 -S -m scripts.simulation --mode combined --seed 42 --clients 3` for JSON.
+
+## Mac Wi-Fi mode
+
+With the Kali VM running, launch desktop/mac/Orbit-WiFi.command on the Mac.
+The first run from source requires swiftc. Set ORBIT_VMX to override the
+default VM path. An installed copy is also available in outputs/Orbit-Mac.
+Keep its Terminal open. In a newly opened Orbit window select Mac Wi-Fi.
+Use Control-C in the sender window to stop. Changing tabs only stops
+polling in that window. Simulation always uses the fictional fixtures.
+The last snapshot can remain visible after the sender stops.

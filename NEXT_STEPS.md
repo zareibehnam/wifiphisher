@@ -13,3 +13,5 @@ authorized remote delivery before closing P05.01–18.
 Review Orbit keyboard accessibility and native file chooser interaction before closing desktop tasks.
 
 P06 local verification complete. Review remote delivery before closing items.
+
+For a Mac link retest, follow README.md and run the Electron lab test with --check-link. Keep physical scanner acceptance separate.
